@@ -1,0 +1,7 @@
+# generated data (rebuild with the scripts; see README) and training outputs
+data/
+checkpoints/
+logs/
+results/_*/
+results/*.npz
+__pycache__/

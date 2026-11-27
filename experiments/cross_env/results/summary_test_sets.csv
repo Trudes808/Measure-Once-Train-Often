@@ -1,0 +1,15 @@
+environment,campaign,test set,package / payloads,receiver,classes,observations,"median SNR, dB",share at SNR >= 0 dB,SNR measure,CMAT channels
+HCRO,X410 captures,HCRO captures,"Txpkg captures, 6 classes",X410,6,72042,13.060331344604492,0.8316259959468089,wideband SNR vs noise floor,HCRO 0937 OFDM capture (308)
+HCRO,X410 captures,"HCRO captures, noise-class variant",OFDM swapped for a noise class,X410,6,72018,13.914875030517578,0.680663167541448,wideband SNR vs noise floor,HCRO 0937 OFDM capture (308)
+POWDER,2026-10-09,Emulated: synthetic through held-out measured channels,"HCRO synthetic, 6 classes",B210,6,38400,7.5,0.75,applied AWGN level,POWDER 10-09 train split (36)
+POWDER,2026-10-09,Real OFDM sounding only,"OFDM sounding frame, 1 class",B210,1,13600,-4.842129945755005,0.25161764705882356,wideband SNR,POWDER 10-09 train split (36)
+POWDER,2026-10-16,"Moran TX (-> guesthouse, ustar)","lean A, training payloads",B210,32,63088,-9.523343192918936,0.11016358102967284,9-tap SINR fit,POWDER 10-09 (126)
+POWDER,2026-10-16,"USTAR TX (-> moran, ebc)","lean A, training payloads",B210,32,36640,-19.886171829776266,0.03711790393013101,9-tap SINR fit,POWDER 10-09 (126)
+POWDER,2026-10-23,Moran -> USTAR roof,"package A, training payloads",X310,32,19072,13.40592660479999,0.9985318791946308,9-tap SINR fit,POWDER 10-23 (135)
+POWDER,2026-10-23,EBC -> Guesthouse,"lean A, training payloads",B210,32,22384,11.084917176930421,0.9945496783416726,9-tap SINR fit,POWDER 10-23 (135)
+POWDER,2026-10-23,Guesthouse -> EBC,"lean A, training payloads",B210,32,21472,8.61710707133187,0.9763412816691506,9-tap SINR fit,POWDER 10-23 (135)
+POWDER,2026-11-07,"Moran -> USTAR roof, TX gain 40-75 dB","package A, training payloads",X310,32,151392,0.7771641121403106,0.5197896850560135,9-tap SINR fit,POWDER 11-07 (135)
+POWDER,2026-11-07,"EBC -> Guesthouse, TX gain 55-75 dB","package A, training payloads",B210,32,87904,-1.6270492819965021,0.4360438660356753,9-tap SINR fit,POWDER 11-07 (135)
+POWDER,2026-11-07,"Guesthouse -> EBC, TX gain 60-75 dB","package A, training payloads",B210,32,75712,-2.9689698162468936,0.36504120879120877,9-tap SINR fit,POWDER 11-07 (135)
+InH,2026-10-09,Package A (13 runs),"package A, training payloads",N320,32,165336,15.918691868768763,0.9154570087579232,9-tap SINR fit,"InH, 13 runs (3,453)"
+InH,2026-10-09,Package B (13 runs),"package B, independent payloads",N320,25,77328,17.23572444926254,0.9666356300434513,9-tap SINR fit,"InH, 13 runs (3,453)"
