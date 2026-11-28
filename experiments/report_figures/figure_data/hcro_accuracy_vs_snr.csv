@@ -1,0 +1,43 @@
+panel,model,snr_bin_db,accuracy,observations
+Six classes,Baseline,-10 to -5,0.23293015996878658,5126
+Six classes,Baseline,-5 to 0,0.1340042372881356,1888
+Six classes,Baseline,0 to 5,0.23183828174352494,6332
+Six classes,Baseline,5 to 10,0.6500201369311317,9932
+Six classes,Baseline,10 to 15,0.6380869565217391,11500
+Six classes,Baseline,15 to 20,0.6472509960159363,12550
+Six classes,Baseline,20 to 25,0.6325678496868476,12454
+Six classes,Baseline + AWGN,-10 to -5,0.11822083495903238,5126
+Six classes,Baseline + AWGN,-5 to 0,0.4978813559322034,1888
+Six classes,Baseline + AWGN,0 to 5,0.5080543272267846,6332
+Six classes,Baseline + AWGN,5 to 10,0.7225130890052356,9932
+Six classes,Baseline + AWGN,10 to 15,0.6585217391304348,11500
+Six classes,Baseline + AWGN,15 to 20,0.6983266932270916,12550
+Six classes,Baseline + AWGN,20 to 25,0.6917456238959371,12454
+Six classes,CMAT + AWGN,-10 to -5,0.20503316426063206,5126
+Six classes,CMAT + AWGN,-5 to 0,0.5211864406779662,1888
+Six classes,CMAT + AWGN,0 to 5,0.8553379658875553,6332
+Six classes,CMAT + AWGN,5 to 10,0.9493556182037858,9932
+Six classes,CMAT + AWGN,10 to 15,0.9548695652173913,11500
+Six classes,CMAT + AWGN,15 to 20,0.9134661354581673,12550
+Six classes,CMAT + AWGN,20 to 25,0.93480006423639,12454
+Noise class in place of OFDM,Baseline,-10 to -5,0.00020283975659229209,4930
+Noise class in place of OFDM,Baseline,-5 to 0,0.0028846153846153848,2080
+Noise class in place of OFDM,Baseline,0 to 5,0.13392200147167035,2718
+Noise class in place of OFDM,Baseline,5 to 10,0.5491457286432161,9950
+Noise class in place of OFDM,Baseline,10 to 15,0.6160138820029747,8068
+Noise class in place of OFDM,Baseline,15 to 20,0.7833297203555171,9226
+Noise class in place of OFDM,Baseline,20 to 25,0.740704647676162,13340
+Noise class in place of OFDM,Baseline + AWGN,-10 to -5,0.025557809330628803,4930
+Noise class in place of OFDM,Baseline + AWGN,-5 to 0,0.2173076923076923,2080
+Noise class in place of OFDM,Baseline + AWGN,0 to 5,0.6004415011037527,2718
+Noise class in place of OFDM,Baseline + AWGN,5 to 10,0.656180904522613,9950
+Noise class in place of OFDM,Baseline + AWGN,10 to 15,0.7657411998016856,8068
+Noise class in place of OFDM,Baseline + AWGN,15 to 20,0.7994797311944505,9226
+Noise class in place of OFDM,Baseline + AWGN,20 to 25,0.7763868065967017,13340
+Noise class in place of OFDM,CMAT + AWGN,-10 to -5,0.17383367139959433,4930
+Noise class in place of OFDM,CMAT + AWGN,-5 to 0,0.4894230769230769,2080
+Noise class in place of OFDM,CMAT + AWGN,0 to 5,0.8866813833701251,2718
+Noise class in place of OFDM,CMAT + AWGN,5 to 10,0.9757788944723618,9950
+Noise class in place of OFDM,CMAT + AWGN,10 to 15,0.9408775409023302,8068
+Noise class in place of OFDM,CMAT + AWGN,15 to 20,0.9442878820724041,9226
+Noise class in place of OFDM,CMAT + AWGN,20 to 25,0.9544977511244378,13340

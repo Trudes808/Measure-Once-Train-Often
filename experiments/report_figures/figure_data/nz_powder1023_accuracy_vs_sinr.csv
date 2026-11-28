@@ -1,0 +1,64 @@
+panel,model,snr_bin_db,accuracy,observations
+Moran → USTAR roof,Baseline,-10 to -5,,8
+Moran → USTAR roof,Baseline,-5 to 0,,20
+Moran → USTAR roof,Baseline,0 to 5,0.016574585635359115,362
+Moran → USTAR roof,Baseline,5 to 10,0.4573011734028683,3068
+Moran → USTAR roof,Baseline,10 to 15,0.6484603281636323,8898
+Moran → USTAR roof,Baseline,15 to 20,0.6093139988845511,3586
+Moran → USTAR roof,Baseline,20 to 25,0.7378490175801448,1934
+Moran → USTAR roof,Baseline + AWGN,-10 to -5,,8
+Moran → USTAR roof,Baseline + AWGN,-5 to 0,,20
+Moran → USTAR roof,Baseline + AWGN,0 to 5,0.3756906077348066,362
+Moran → USTAR roof,Baseline + AWGN,5 to 10,0.597457627118644,3068
+Moran → USTAR roof,Baseline + AWGN,10 to 15,0.7118453585075298,8898
+Moran → USTAR roof,Baseline + AWGN,15 to 20,0.6620189626324595,3586
+Moran → USTAR roof,Baseline + AWGN,20 to 25,0.7430196483971044,1934
+Moran → USTAR roof,CMAT + AWGN,-10 to -5,,8
+Moran → USTAR roof,CMAT + AWGN,-5 to 0,,20
+Moran → USTAR roof,CMAT + AWGN,0 to 5,0.7817679558011049,362
+Moran → USTAR roof,CMAT + AWGN,5 to 10,0.8432203389830508,3068
+Moran → USTAR roof,CMAT + AWGN,10 to 15,0.9533603056866712,8898
+Moran → USTAR roof,CMAT + AWGN,15 to 20,0.9815950920245399,3586
+Moran → USTAR roof,CMAT + AWGN,20 to 25,0.9860392967942089,1934
+EBC → Guesthouse,Baseline,-10 to -5,,8
+EBC → Guesthouse,Baseline,-5 to 0,,114
+EBC → Guesthouse,Baseline,0 to 5,0.08236658932714618,862
+EBC → Guesthouse,Baseline,5 to 10,0.5726634928589326,7982
+EBC → Guesthouse,Baseline,10 to 15,0.6111884219315336,7186
+EBC → Guesthouse,Baseline,15 to 20,0.6753022452504318,4632
+EBC → Guesthouse,Baseline,20 to 25,0.5970744680851063,1504
+EBC → Guesthouse,Baseline + AWGN,-10 to -5,,8
+EBC → Guesthouse,Baseline + AWGN,-5 to 0,,114
+EBC → Guesthouse,Baseline + AWGN,0 to 5,0.35846867749419953,862
+EBC → Guesthouse,Baseline + AWGN,5 to 10,0.6727637183663242,7982
+EBC → Guesthouse,Baseline + AWGN,10 to 15,0.6978847759532424,7186
+EBC → Guesthouse,Baseline + AWGN,15 to 20,0.7351036269430051,4632
+EBC → Guesthouse,Baseline + AWGN,20 to 25,0.5837765957446809,1504
+EBC → Guesthouse,CMAT + AWGN,-10 to -5,,8
+EBC → Guesthouse,CMAT + AWGN,-5 to 0,,114
+EBC → Guesthouse,CMAT + AWGN,0 to 5,0.7621809744779582,862
+EBC → Guesthouse,CMAT + AWGN,5 to 10,0.9084189426208971,7982
+EBC → Guesthouse,CMAT + AWGN,10 to 15,0.9510158641803507,7186
+EBC → Guesthouse,CMAT + AWGN,15 to 20,0.9868307426597582,4632
+EBC → Guesthouse,CMAT + AWGN,20 to 25,0.9973404255319149,1504
+Guesthouse → EBC,Baseline,-10 to -5,,36
+Guesthouse → EBC,Baseline,-5 to 0,0.031914893617021274,470
+Guesthouse → EBC,Baseline,0 to 5,0.3846351490236382,3892
+Guesthouse → EBC,Baseline,5 to 10,0.6363143631436314,7380
+Guesthouse → EBC,Baseline,10 to 15,0.6493657778928295,7726
+Guesthouse → EBC,Baseline,15 to 20,0.5784729586426299,1886
+Guesthouse → EBC,Baseline,20 to 25,,74
+Guesthouse → EBC,Baseline + AWGN,-10 to -5,,36
+Guesthouse → EBC,Baseline + AWGN,-5 to 0,0.4127659574468085,470
+Guesthouse → EBC,Baseline + AWGN,0 to 5,0.5883864337101747,3892
+Guesthouse → EBC,Baseline + AWGN,5 to 10,0.7172086720867209,7380
+Guesthouse → EBC,Baseline + AWGN,10 to 15,0.7067046337043749,7726
+Guesthouse → EBC,Baseline + AWGN,15 to 20,0.5965005302226936,1886
+Guesthouse → EBC,Baseline + AWGN,20 to 25,,74
+Guesthouse → EBC,CMAT + AWGN,-10 to -5,,36
+Guesthouse → EBC,CMAT + AWGN,-5 to 0,0.7489361702127659,470
+Guesthouse → EBC,CMAT + AWGN,0 to 5,0.8224563206577595,3892
+Guesthouse → EBC,CMAT + AWGN,5 to 10,0.935230352303523,7380
+Guesthouse → EBC,CMAT + AWGN,10 to 15,0.9792907067046337,7726
+Guesthouse → EBC,CMAT + AWGN,15 to 20,0.9920466595970308,1886
+Guesthouse → EBC,CMAT + AWGN,20 to 25,,74

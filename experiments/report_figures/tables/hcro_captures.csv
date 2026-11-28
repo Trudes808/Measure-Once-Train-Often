@@ -1,0 +1,7 @@
+waveform,segments in the test set,"total length, s","occupied band, MHz","in-band SNR from the capture notes, dB",conditions,observations,"median wideband SNR, dB",share at wideband SNR ≥ 0 dB
+5G NR,9,108.051,20.0,-5 to 23,"S2 fixed 4, S5 fixed 4, gate 1",12006,14.941957473754883,0.8883891387639513
+LoRa,9,108.41600000000001,0.15999999999996817,23 to 51,"S2 fixed 4, S5 fixed 4, gate 1",12006,23.643447875976562,0.9568549058803931
+NB-IoT,8,102.92899999999999,0.20437500000002728,15 to 46,"S2 fixed 4, S5 fixed 3, gate 1",12000,19.25551700592041,0.8625
+OFDM,18,453.732,18.0,-13 to 18,"S2 fixed 9, S5 fixed 5, mobile 3, gate 1",12024,8.038771629333496,0.8403193612774451
+SSM,10,118.55099999999997,0.08624999999994998,7 to 35,"S5 fixed 5, S2 fixed 4, gate 1",12000,4.423234462738037,0.671
+Zigbee,9,95.335667,0.8000000000000682,-4 to 38,"S5 fixed 5, S2 fixed 3, gate 1",12006,19.27286720275879,0.7706146926536732

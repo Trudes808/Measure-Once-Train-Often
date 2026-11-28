@@ -1,0 +1,757 @@
+waveform,model,source,snr_bin_db,accuracy,sets,observations
+5G-NR-DL,Baseline,"32-class sets, mean",-10 to -5,0.0,2,698
+5G-NR-DL,Baseline,"32-class sets, mean",-5 to 0,0.07070751384358469,3,1108
+5G-NR-DL,Baseline,"32-class sets, mean",0 to 5,0.4626265141261694,3,1440
+5G-NR-DL,Baseline,"32-class sets, mean",5 to 10,0.5503006568390246,5,1876
+5G-NR-DL,Baseline,"32-class sets, mean",10 to 15,0.6594223631347162,5,2606
+5G-NR-DL,Baseline,"32-class sets, mean",15 to 20,0.583173076923077,2,1794
+5G-NR-DL,Baseline,"32-class sets, mean",20 to 25,0.6774771317085653,2,1034
+5G-NR-DL,Baseline,"HCRO, 6-class",-10 to -5,0.9152139461172741,1,1262
+5G-NR-DL,Baseline,"HCRO, 6-class",-5 to 0,,0,0
+5G-NR-DL,Baseline,"HCRO, 6-class",0 to 5,0.9583333333333334,1,48
+5G-NR-DL,Baseline,"HCRO, 6-class",5 to 10,0.9813581890812251,1,1502
+5G-NR-DL,Baseline,"HCRO, 6-class",10 to 15,0.6665687426556992,1,3404
+5G-NR-DL,Baseline,"HCRO, 6-class",15 to 20,0.4861863488624052,1,3692
+5G-NR-DL,Baseline,"HCRO, 6-class",20 to 25,0.38847780126849896,1,1892
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0697467672413793,2,698
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.306253469498236,3,1108
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",0 to 5,0.5654388731411255,3,1440
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",5 to 10,0.5894720689947316,5,1876
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",10 to 15,0.684451969446393,5,2606
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",15 to 20,0.6204594017094017,2,1794
+5G-NR-DL,Baseline + AWGN,"32-class sets, mean",20 to 25,0.6878398260090834,2,1034
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",-10 to -5,0.22503961965134706,1,1262
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",-5 to 0,,0,0
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",0 to 5,0.875,1,48
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",5 to 10,0.9440745672436751,1,1502
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",10 to 15,0.5170387779083431,1,3404
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",15 to 20,0.414409534127844,1,3692
+5G-NR-DL,Baseline + AWGN,"HCRO, 6-class",20 to 25,0.3171247357293869,1,1892
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.011745689655172413,2,698
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.35543719118598344,3,1108
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",0 to 5,0.7143718557675119,3,1440
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",5 to 10,0.8149557648723784,5,1876
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",10 to 15,0.8858388080834816,5,2606
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",15 to 20,0.8283119658119658,2,1794
+5G-NR-DL,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8984719823450393,2,1034
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",-10 to -5,0.015055467511885896,1,1262
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",-5 to 0,,0,0
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",0 to 5,0.8958333333333334,1,48
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",5 to 10,0.9980026631158455,1,1502
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",10 to 15,0.9579905992949471,1,3404
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",15 to 20,0.897887323943662,1,3692
+5G-NR-DL,CMAT + AWGN,"HCRO, 6-class",20 to 25,0.9159619450317125,1,1892
+LTE-DL,Baseline,"32-class sets, mean",-10 to -5,0.0,2,1138
+LTE-DL,Baseline,"32-class sets, mean",-5 to 0,0.14080046253217593,3,1308
+LTE-DL,Baseline,"32-class sets, mean",0 to 5,0.41719216200640347,4,1454
+LTE-DL,Baseline,"32-class sets, mean",5 to 10,0.5061850943273184,5,2192
+LTE-DL,Baseline,"32-class sets, mean",10 to 15,0.5717925074750922,5,2176
+LTE-DL,Baseline,"32-class sets, mean",15 to 20,0.47429074768743423,5,2696
+LTE-DL,Baseline,"32-class sets, mean",20 to 25,0.5479147588522588,2,1384
+LTE-DL,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.08179601357082272,2,1138
+LTE-DL,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.2971202552836904,3,1308
+LTE-DL,Baseline + AWGN,"32-class sets, mean",0 to 5,0.5447332413179936,4,1454
+LTE-DL,Baseline + AWGN,"32-class sets, mean",5 to 10,0.6434866144624719,5,2192
+LTE-DL,Baseline + AWGN,"32-class sets, mean",10 to 15,0.6760169619823543,5,2176
+LTE-DL,Baseline + AWGN,"32-class sets, mean",15 to 20,0.7209296286340038,5,2696
+LTE-DL,Baseline + AWGN,"32-class sets, mean",20 to 25,0.737942612942613,2,1384
+LTE-DL,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.05452714164546226,2,1138
+LTE-DL,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.38454634553910577,3,1308
+LTE-DL,CMAT + AWGN,"32-class sets, mean",0 to 5,0.6599326918792863,4,1454
+LTE-DL,CMAT + AWGN,"32-class sets, mean",5 to 10,0.891532632122743,5,2192
+LTE-DL,CMAT + AWGN,"32-class sets, mean",10 to 15,0.904745102538237,5,2176
+LTE-DL,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9515622346011412,5,2696
+LTE-DL,CMAT + AWGN,"32-class sets, mean",20 to 25,0.888116224053724,2,1384
+Bluetooth,Baseline,"32-class sets, mean",-10 to -5,0.0,1,1028
+Bluetooth,Baseline,"32-class sets, mean",-5 to 0,0.1890097097653253,2,844
+Bluetooth,Baseline,"32-class sets, mean",0 to 5,0.5074430932500097,3,1218
+Bluetooth,Baseline,"32-class sets, mean",5 to 10,0.5465763403263404,4,946
+Bluetooth,Baseline,"32-class sets, mean",10 to 15,0.8227058413659348,5,2490
+Bluetooth,Baseline,"32-class sets, mean",15 to 20,0.6405076536887879,4,1780
+Bluetooth,Baseline,"32-class sets, mean",20 to 25,0.7342738128297696,2,1204
+Bluetooth,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.020428015564202335,1,1028
+Bluetooth,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.4987631293488901,2,844
+Bluetooth,Baseline + AWGN,"32-class sets, mean",0 to 5,0.6467682173734047,3,1218
+Bluetooth,Baseline + AWGN,"32-class sets, mean",5 to 10,0.6943618881118881,4,946
+Bluetooth,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8793251623136861,5,2490
+Bluetooth,Baseline + AWGN,"32-class sets, mean",15 to 20,0.7201942001343811,4,1780
+Bluetooth,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7767036934184949,2,1204
+Bluetooth,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.07490272373540856,1,1028
+Bluetooth,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.5465909992856576,2,844
+Bluetooth,CMAT + AWGN,"32-class sets, mean",0 to 5,0.7218626074533856,3,1218
+Bluetooth,CMAT + AWGN,"32-class sets, mean",5 to 10,0.8135780885780886,4,946
+Bluetooth,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9740336269823349,5,2490
+Bluetooth,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9417654806008268,4,1780
+Bluetooth,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9118494862538185,2,1204
+WiFi-802.11g,Baseline,"32-class sets, mean",-10 to -5,0.001288659793814433,2,1412
+WiFi-802.11g,Baseline,"32-class sets, mean",-5 to 0,0.0036429872495446266,3,1148
+WiFi-802.11g,Baseline,"32-class sets, mean",0 to 5,0.18850003861152942,3,1224
+WiFi-802.11g,Baseline,"32-class sets, mean",5 to 10,0.4157143870371106,5,3776
+WiFi-802.11g,Baseline,"32-class sets, mean",10 to 15,0.5684571852035967,3,1884
+WiFi-802.11g,Baseline,"32-class sets, mean",15 to 20,0.5153399942654228,2,2238
+WiFi-802.11g,Baseline,"32-class sets, mean",20 to 25,0.31867057673509286,2,208
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.034274193548387094,2,1412
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.13582511597186747,3,1148
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",0 to 5,0.4257032124792463,3,1224
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",5 to 10,0.49362233365048125,5,3776
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",10 to 15,0.5738045757184513,3,1884
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",15 to 20,0.5608030613820332,2,2238
+WiFi-802.11g,Baseline + AWGN,"32-class sets, mean",20 to 25,0.34042033235581626,2,208
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.004032258064516129,2,1412
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.15420768557875128,3,1148
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",0 to 5,0.7395826093671571,3,1224
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9138117863770716,5,3776
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",10 to 15,0.907678689377254,3,1884
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9544294095590993,2,2238
+WiFi-802.11g,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8389540566959921,2,208
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",-10 to -5,0.1084070796460177,2,1444
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",-5 to 0,0.3876340311902107,2,1160
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",0 to 5,0.5312027971474561,3,1210
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",5 to 10,0.6896776843909802,5,3796
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",10 to 15,0.7793976985919501,3,1484
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",15 to 20,0.5868875925817357,2,2254
+WiFi-802.11n-HT-Mixed,Baseline,"32-class sets, mean",20 to 25,0.3131868131868132,1,546
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.030973451327433628,2,1444
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.2423194450179626,2,1160
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",0 to 5,0.5619689200747477,3,1210
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",5 to 10,0.7095350575339532,5,3796
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",10 to 15,0.847411115746535,3,1484
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",15 to 20,0.6396103261613023,2,2254
+WiFi-802.11n-HT-Mixed,Baseline + AWGN,"32-class sets, mean",20 to 25,0.37545787545787546,1,546
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.011061946902654867,2,1444
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.25469023138015995,2,1160
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",0 to 5,0.6983387094993928,3,1210
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9133998285265555,5,3796
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9592145434027528,3,1484
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",15 to 20,0.968131363467589,2,2254
+WiFi-802.11n-HT-Mixed,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9120879120879121,1,546
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",-10 to -5,0.5948698194460906,2,1454
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",-5 to 0,0.5369944957467134,2,1344
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",0 to 5,0.5198084881613506,3,1148
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",5 to 10,0.5846919279724284,5,3966
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",10 to 15,0.634644560152042,3,1922
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",15 to 20,0.413944085961073,2,2304
+WiFi-802.11ax-HE-SU,Baseline,"32-class sets, mean",20 to 25,0.7259540498442367,2,262
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.039231954486191774,2,1454
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.357384114997953,2,1344
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",0 to 5,0.530822890316828,3,1148
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",5 to 10,0.5784083260701752,5,3966
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",10 to 15,0.5587258537165807,3,1922
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",15 to 20,0.3729042773291369,2,2304
+WiFi-802.11ax-HE-SU,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7877725856697819,2,262
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.05128205128205128,2,1454
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.404983396260747,2,1344
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",0 to 5,0.6025752091026274,3,1148
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",5 to 10,0.7969969829623593,5,3966
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",10 to 15,0.827658484101469,3,1922
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9132055555750702,2,2304
+WiFi-802.11ax-HE-SU,CMAT + AWGN,"32-class sets, mean",20 to 25,0.896320093457944,2,262
+WiFi-802.11b,Baseline,"32-class sets, mean",-10 to -5,0.0,2,1676
+WiFi-802.11b,Baseline,"32-class sets, mean",-5 to 0,0.0008333333333333334,2,994
+WiFi-802.11b,Baseline,"32-class sets, mean",0 to 5,0.13011406470359924,3,1362
+WiFi-802.11b,Baseline,"32-class sets, mean",5 to 10,0.20454439728370835,5,3590
+WiFi-802.11b,Baseline,"32-class sets, mean",10 to 15,0.2896275098041206,3,1712
+WiFi-802.11b,Baseline,"32-class sets, mean",15 to 20,0.26754648146537985,2,2150
+WiFi-802.11b,Baseline,"32-class sets, mean",20 to 25,0.21,1,200
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.00625,2,1676
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.13763959390862945,2,994
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",0 to 5,0.3196394209309639,3,1362
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",5 to 10,0.3450850330322229,5,3590
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",10 to 15,0.3870086925946006,3,1712
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",15 to 20,0.34881658841260177,2,2150
+WiFi-802.11b,Baseline + AWGN,"32-class sets, mean",20 to 25,0.4,1,200
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.00625,2,1676
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.4566159052453469,2,994
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9534439222078409,3,1362
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9882915241784245,5,3590
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9921765644388502,3,1712
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9970790583427528,2,2150
+WiFi-802.11b,CMAT + AWGN,"32-class sets, mean",20 to 25,0.985,1,200
+LoRa,Baseline,"32-class sets, mean",-10 to -5,,0,0
+LoRa,Baseline,"32-class sets, mean",-5 to 0,0.26666666666666666,1,30
+LoRa,Baseline,"32-class sets, mean",0 to 5,0.8048780487804879,1,82
+LoRa,Baseline,"32-class sets, mean",5 to 10,0.9669811320754718,2,292
+LoRa,Baseline,"32-class sets, mean",10 to 15,0.9593470759975228,3,820
+LoRa,Baseline,"32-class sets, mean",15 to 20,0.9530961791831357,2,992
+LoRa,Baseline,"32-class sets, mean",20 to 25,0.9402859770316667,4,1764
+LoRa,Baseline,"HCRO, 6-class",-10 to -5,,0,0
+LoRa,Baseline,"HCRO, 6-class",-5 to 0,0.031007751937984496,1,516
+LoRa,Baseline,"HCRO, 6-class",0 to 5,0.09223300970873786,1,824
+LoRa,Baseline,"HCRO, 6-class",5 to 10,0.2631578947368421,1,38
+LoRa,Baseline,"HCRO, 6-class",10 to 15,0.7493112947658402,1,1452
+LoRa,Baseline,"HCRO, 6-class",15 to 20,0.5035377358490566,1,1696
+LoRa,Baseline,"HCRO, 6-class",20 to 25,0.7386223862238622,1,3252
+LoRa,Baseline + AWGN,"32-class sets, mean",-10 to -5,,0,0
+LoRa,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.7666666666666667,1,30
+LoRa,Baseline + AWGN,"32-class sets, mean",0 to 5,0.8902439024390244,1,82
+LoRa,Baseline + AWGN,"32-class sets, mean",5 to 10,0.9678066037735849,2,292
+LoRa,Baseline + AWGN,"32-class sets, mean",10 to 15,0.9508211929969428,3,820
+LoRa,Baseline + AWGN,"32-class sets, mean",15 to 20,0.9633069828722003,2,992
+LoRa,Baseline + AWGN,"32-class sets, mean",20 to 25,0.9499201171614965,4,1764
+LoRa,Baseline + AWGN,"HCRO, 6-class",-10 to -5,,0,0
+LoRa,Baseline + AWGN,"HCRO, 6-class",-5 to 0,0.8914728682170543,1,516
+LoRa,Baseline + AWGN,"HCRO, 6-class",0 to 5,0.912621359223301,1,824
+LoRa,Baseline + AWGN,"HCRO, 6-class",5 to 10,0.6052631578947368,1,38
+LoRa,Baseline + AWGN,"HCRO, 6-class",10 to 15,0.953168044077135,1,1452
+LoRa,Baseline + AWGN,"HCRO, 6-class",15 to 20,0.9050707547169812,1,1696
+LoRa,Baseline + AWGN,"HCRO, 6-class",20 to 25,0.9366543665436654,1,3252
+LoRa,CMAT + AWGN,"32-class sets, mean",-10 to -5,,0,0
+LoRa,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.9333333333333333,1,30
+LoRa,CMAT + AWGN,"32-class sets, mean",0 to 5,1.0,1,82
+LoRa,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9952830188679245,2,292
+LoRa,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9831460674157304,3,820
+LoRa,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9680665349143609,2,992
+LoRa,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9703700733873147,4,1764
+LoRa,CMAT + AWGN,"HCRO, 6-class",-10 to -5,,0,0
+LoRa,CMAT + AWGN,"HCRO, 6-class",-5 to 0,0.6569767441860465,1,516
+LoRa,CMAT + AWGN,"HCRO, 6-class",0 to 5,0.8361650485436893,1,824
+LoRa,CMAT + AWGN,"HCRO, 6-class",5 to 10,0.3157894736842105,1,38
+LoRa,CMAT + AWGN,"HCRO, 6-class",10 to 15,0.9263085399449036,1,1452
+LoRa,CMAT + AWGN,"HCRO, 6-class",15 to 20,0.8667452830188679,1,1696
+LoRa,CMAT + AWGN,"HCRO, 6-class",20 to 25,0.8490159901599016,1,3252
+NB-IoT,Baseline,"32-class sets, mean",-10 to -5,0.0,1,494
+NB-IoT,Baseline,"32-class sets, mean",-5 to 0,0.016877637130801686,1,948
+NB-IoT,Baseline,"32-class sets, mean",0 to 5,0.35358009802259455,4,1890
+NB-IoT,Baseline,"32-class sets, mean",5 to 10,0.721520176786364,3,1708
+NB-IoT,Baseline,"32-class sets, mean",10 to 15,0.8535921063378857,5,1764
+NB-IoT,Baseline,"32-class sets, mean",15 to 20,0.8646973495119881,5,2898
+NB-IoT,Baseline,"32-class sets, mean",20 to 25,0.8715751773184905,4,2454
+NB-IoT,Baseline,"HCRO, 6-class",-10 to -5,0.0017730496453900709,1,1128
+NB-IoT,Baseline,"HCRO, 6-class",-5 to 0,0.015463917525773196,1,194
+NB-IoT,Baseline,"HCRO, 6-class",0 to 5,0.2608695652173913,1,46
+NB-IoT,Baseline,"HCRO, 6-class",5 to 10,0.9422413793103448,1,1160
+NB-IoT,Baseline,"HCRO, 6-class",10 to 15,0.9436170212765957,1,940
+NB-IoT,Baseline,"HCRO, 6-class",15 to 20,0.8651006711409396,1,2980
+NB-IoT,Baseline,"HCRO, 6-class",20 to 25,0.926525198938992,1,3770
+NB-IoT,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.3299595141700405,1,494
+NB-IoT,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.6561181434599156,1,948
+NB-IoT,Baseline + AWGN,"32-class sets, mean",0 to 5,0.8212662380679285,4,1890
+NB-IoT,Baseline + AWGN,"32-class sets, mean",5 to 10,0.8426557472138431,3,1708
+NB-IoT,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8698608764621675,5,1764
+NB-IoT,Baseline + AWGN,"32-class sets, mean",15 to 20,0.8961604128489785,5,2898
+NB-IoT,Baseline + AWGN,"32-class sets, mean",20 to 25,0.869894652219715,4,2454
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",-10 to -5,0.17641843971631205,1,1128
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",-5 to 0,0.39690721649484534,1,194
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",0 to 5,0.5217391304347826,1,46
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",5 to 10,0.95,1,1160
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",10 to 15,0.9404255319148936,1,940
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",15 to 20,0.8939597315436242,1,2980
+NB-IoT,Baseline + AWGN,"HCRO, 6-class",20 to 25,0.9103448275862069,1,3770
+NB-IoT,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.22874493927125505,1,494
+NB-IoT,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.7310126582278481,1,948
+NB-IoT,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9302485769932437,4,1890
+NB-IoT,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9933092466211696,3,1708
+NB-IoT,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9771677048539015,5,1764
+NB-IoT,CMAT + AWGN,"32-class sets, mean",15 to 20,0.994375768167011,5,2898
+NB-IoT,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9940274950401007,4,2454
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",-10 to -5,0.07092198581560284,1,1128
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",-5 to 0,0.24742268041237114,1,194
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",0 to 5,0.5217391304347826,1,46
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",5 to 10,0.9853448275862069,1,1160
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",10 to 15,0.9542553191489361,1,940
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",15 to 20,0.8687919463087248,1,2980
+NB-IoT,CMAT + AWGN,"HCRO, 6-class",20 to 25,0.9575596816976127,1,3770
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",-10 to -5,0.0,2,1128
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",-5 to 0,0.009174311926605505,3,1004
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",0 to 5,0.15307697658810152,4,1182
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",5 to 10,0.279742350450377,3,1328
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",10 to 15,0.1887195184483371,5,2344
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",15 to 20,0.2628891149393966,4,2362
+Zigbee-802.15.4-OQPSK,Baseline,"32-class sets, mean",20 to 25,0.3275757575757576,2,1624
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",-10 to -5,0.0008237232289950577,1,1214
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",-5 to 0,0.027777777777777776,1,252
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",0 to 5,0.11764705882352941,1,34
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",5 to 10,0.31781045751633985,1,1224
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",10 to 15,0.3406827880512091,1,1406
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",15 to 20,0.39060710194730813,1,1746
+Zigbee-802.15.4-OQPSK,Baseline,"HCRO, 6-class",20 to 25,0.34749144811858607,1,3508
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.005319148936170213,2,1128
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.11591595502373503,3,1004
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",0 to 5,0.24205075941778365,4,1182
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",5 to 10,0.3241960583147264,3,1328
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",10 to 15,0.1868965618619634,5,2344
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",15 to 20,0.257589030606563,4,2362
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"32-class sets, mean",20 to 25,0.3224458874458874,2,1624
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",-10 to -5,0.009060955518945634,1,1214
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",-5 to 0,0.08333333333333333,1,252
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",0 to 5,0.17647058823529413,1,34
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",5 to 10,0.37826797385620914,1,1224
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",10 to 15,0.4139402560455192,1,1406
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",15 to 20,0.4690721649484536,1,1746
+Zigbee-802.15.4-OQPSK,Baseline + AWGN,"HCRO, 6-class",20 to 25,0.4301596351197263,1,3508
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.19680851063829788,2,1128
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.7182442607487523,3,1004
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",0 to 5,0.8136037771450955,4,1182
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9861730720543568,3,1328
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9904070760709722,5,2344
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9970391284162933,4,2362
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9942424242424241,2,1624
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",-10 to -5,0.085667215815486,1,1214
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",-5 to 0,0.3492063492063492,1,252
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",0 to 5,0.5,1,34
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",5 to 10,0.9959150326797386,1,1224
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",10 to 15,0.9985775248933144,1,1406
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",15 to 20,1.0,1,1746
+Zigbee-802.15.4-OQPSK,CMAT + AWGN,"HCRO, 6-class",20 to 25,1.0,1,3508
+ATSC-8VSB,Baseline,"32-class sets, mean",-10 to -5,0.0,2,492
+ATSC-8VSB,Baseline,"32-class sets, mean",-5 to 0,0.05532061369000787,2,638
+ATSC-8VSB,Baseline,"32-class sets, mean",0 to 5,0.6080727285687996,3,1088
+ATSC-8VSB,Baseline,"32-class sets, mean",5 to 10,0.6914031298667356,5,1482
+ATSC-8VSB,Baseline,"32-class sets, mean",10 to 15,0.8152815935439236,3,1206
+ATSC-8VSB,Baseline,"32-class sets, mean",15 to 20,0.8462344493183895,2,1248
+ATSC-8VSB,Baseline,"32-class sets, mean",20 to 25,0.8171042319749215,2,292
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.024390243902439025,2,492
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.2861723052714398,2,638
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",0 to 5,0.786367339427386,3,1088
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",5 to 10,0.7260401612078343,5,1482
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8372407748135077,3,1206
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",15 to 20,0.8606884932660798,2,1248
+ATSC-8VSB,Baseline + AWGN,"32-class sets, mean",20 to 25,0.8500195924764891,2,292
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.1548780487804878,2,492
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.6894276160503541,2,638
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",0 to 5,0.963338032256727,3,1088
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9711300693336622,5,1482
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9673407465448545,3,1206
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9718803611970044,2,1248
+ATSC-8VSB,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9630681818181819,2,292
+FHFM-Generic,Baseline,"32-class sets, mean",-10 to -5,0.24964717741935485,2,382
+FHFM-Generic,Baseline,"32-class sets, mean",-5 to 0,0.5302374239169351,3,682
+FHFM-Generic,Baseline,"32-class sets, mean",0 to 5,0.8876440478477514,4,1134
+FHFM-Generic,Baseline,"32-class sets, mean",5 to 10,0.9451748031997115,6,1738
+FHFM-Generic,Baseline,"32-class sets, mean",10 to 15,0.9552639043758034,5,2066
+FHFM-Generic,Baseline,"32-class sets, mean",15 to 20,0.9803410404094197,5,1594
+FHFM-Generic,Baseline,"32-class sets, mean",20 to 25,0.9666361877781419,2,1260
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.42026209677419357,2,382
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.8565386680988185,3,682
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",0 to 5,0.9654638345991428,4,1134
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",5 to 10,0.9561412347180198,6,1738
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",10 to 15,0.963879444745741,5,2066
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",15 to 20,0.9600554531604573,5,1594
+FHFM-Generic,Baseline + AWGN,"32-class sets, mean",20 to 25,0.9210526315789473,2,1260
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.6988911290322581,2,382
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.9352566684568565,3,682
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9721226875729864,4,1134
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9600935732291819,6,1738
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",10 to 15,0.966789159252418,5,2066
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",15 to 20,0.969830923793188,5,1594
+FHFM-Generic,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9321862348178138,2,1260
+OFDM-Generic,Baseline,"32-class sets, mean",-10 to -5,0.0,2,474
+OFDM-Generic,Baseline,"32-class sets, mean",-5 to 0,0.15523159909666137,4,1242
+OFDM-Generic,Baseline,"32-class sets, mean",0 to 5,0.6577213252406644,5,1836
+OFDM-Generic,Baseline,"32-class sets, mean",5 to 10,0.774237487830345,6,2410
+OFDM-Generic,Baseline,"32-class sets, mean",10 to 15,0.6781227005951116,5,2308
+OFDM-Generic,Baseline,"32-class sets, mean",15 to 20,0.5520313646368304,4,1868
+OFDM-Generic,Baseline,"32-class sets, mean",20 to 25,0.6086146995498141,2,1306
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.053716577540106954,2,474
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.49316244528951714,4,1242
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",0 to 5,0.7448173229037438,5,1836
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",5 to 10,0.7607195489038872,6,2410
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8089261285765617,5,2308
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",15 to 20,0.8084219858156028,4,1868
+OFDM-Generic,Baseline + AWGN,"32-class sets, mean",20 to 25,0.8344490115482481,2,1306
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.04074866310160428,2,474
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.53242133892265,4,1242
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9394376364405721,5,1836
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9553095923341735,6,2410
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9889609012866979,5,2308
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9895107300073367,4,1868
+OFDM-Generic,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9945561753767861,2,1306
+BPSK,Baseline,"32-class sets, mean",-10 to -5,0.0,1,248
+BPSK,Baseline,"32-class sets, mean",-5 to 0,0.012176984569622608,2,458
+BPSK,Baseline,"32-class sets, mean",0 to 5,0.043923912344964976,3,1194
+BPSK,Baseline,"32-class sets, mean",5 to 10,0.2410669585179033,4,1160
+BPSK,Baseline,"32-class sets, mean",10 to 15,0.3090901020762288,5,2302
+BPSK,Baseline,"32-class sets, mean",15 to 20,0.2274446208012899,5,1890
+BPSK,Baseline,"32-class sets, mean",20 to 25,0.2450615360135604,4,2048
+BPSK,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0,1,248
+BPSK,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.1008551775422941,2,458
+BPSK,Baseline + AWGN,"32-class sets, mean",0 to 5,0.09632253711201079,3,1194
+BPSK,Baseline + AWGN,"32-class sets, mean",5 to 10,0.27836825742894056,4,1160
+BPSK,Baseline + AWGN,"32-class sets, mean",10 to 15,0.3086293717208159,5,2302
+BPSK,Baseline + AWGN,"32-class sets, mean",15 to 20,0.21611726785455598,5,1890
+BPSK,Baseline + AWGN,"32-class sets, mean",20 to 25,0.2488193469926216,4,2048
+BPSK,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.016129032258064516,1,248
+BPSK,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.8283138129763896,2,458
+BPSK,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9760794331227768,3,1194
+BPSK,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9963107638888888,4,1160
+BPSK,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9683203761022714,5,2302
+BPSK,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9897599552389529,5,1890
+BPSK,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9965631954747775,4,2048
+QPSK,Baseline,"32-class sets, mean",-10 to -5,0.0,1,230
+QPSK,Baseline,"32-class sets, mean",-5 to 0,0.009376465072667605,2,532
+QPSK,Baseline,"32-class sets, mean",0 to 5,0.13518129310479038,3,1044
+QPSK,Baseline,"32-class sets, mean",5 to 10,0.34615022276815455,4,1382
+QPSK,Baseline,"32-class sets, mean",10 to 15,0.34450051482260075,5,2132
+QPSK,Baseline,"32-class sets, mean",15 to 20,0.4087090506062375,5,1958
+QPSK,Baseline,"32-class sets, mean",20 to 25,0.3909685213672807,4,2014
+QPSK,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0,1,230
+QPSK,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.22984060009376467,2,532
+QPSK,Baseline + AWGN,"32-class sets, mean",0 to 5,0.2298530350442919,3,1044
+QPSK,Baseline + AWGN,"32-class sets, mean",5 to 10,0.36575538182878076,4,1382
+QPSK,Baseline + AWGN,"32-class sets, mean",10 to 15,0.3317806066050335,5,2132
+QPSK,Baseline + AWGN,"32-class sets, mean",15 to 20,0.413579924116116,5,1958
+QPSK,Baseline + AWGN,"32-class sets, mean",20 to 25,0.3496103326676719,4,2014
+QPSK,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.0,1,230
+QPSK,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.6158872480075012,2,532
+QPSK,CMAT + AWGN,"32-class sets, mean",0 to 5,0.8142387869163824,3,1044
+QPSK,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9007247772318454,4,1382
+QPSK,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9535042481018425,5,2132
+QPSK,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9514508364131492,5,1958
+QPSK,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9462195416719421,4,2014
+8PSK,Baseline,"32-class sets, mean",-10 to -5,0.0,1,310
+8PSK,Baseline,"32-class sets, mean",-5 to 0,0.0291005291005291,2,504
+8PSK,Baseline,"32-class sets, mean",0 to 5,0.33488134221410376,3,1052
+8PSK,Baseline,"32-class sets, mean",5 to 10,0.6077352698517573,4,1580
+8PSK,Baseline,"32-class sets, mean",10 to 15,0.7571013050376398,5,2384
+8PSK,Baseline,"32-class sets, mean",15 to 20,0.8217121720097698,5,2064
+8PSK,Baseline,"32-class sets, mean",20 to 25,0.8190339179379098,4,2042
+8PSK,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0,1,310
+8PSK,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.30423280423280424,2,504
+8PSK,Baseline + AWGN,"32-class sets, mean",0 to 5,0.4914717500909611,3,1052
+8PSK,Baseline + AWGN,"32-class sets, mean",5 to 10,0.6263105330067318,4,1580
+8PSK,Baseline + AWGN,"32-class sets, mean",10 to 15,0.7215629079567139,5,2384
+8PSK,Baseline + AWGN,"32-class sets, mean",15 to 20,0.7925745897247335,5,2064
+8PSK,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7646203938344707,4,2042
+8PSK,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.0032258064516129032,1,310
+8PSK,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.626984126984127,2,504
+8PSK,CMAT + AWGN,"32-class sets, mean",0 to 5,0.6984386254111813,3,1052
+8PSK,CMAT + AWGN,"32-class sets, mean",5 to 10,0.8395698058530481,4,1580
+8PSK,CMAT + AWGN,"32-class sets, mean",10 to 15,0.8914952437624054,5,2384
+8PSK,CMAT + AWGN,"32-class sets, mean",15 to 20,0.8989513717091903,5,2064
+8PSK,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8703308577545832,4,2042
+PAM4,Baseline,"32-class sets, mean",-10 to -5,0.0,1,410
+PAM4,Baseline,"32-class sets, mean",-5 to 0,0.06533682145192936,2,666
+PAM4,Baseline,"32-class sets, mean",0 to 5,0.10937327290814636,3,882
+PAM4,Baseline,"32-class sets, mean",5 to 10,0.24346474866276446,4,1550
+PAM4,Baseline,"32-class sets, mean",10 to 15,0.24089694736401324,5,2428
+PAM4,Baseline,"32-class sets, mean",15 to 20,0.14933693412226104,5,2184
+PAM4,Baseline,"32-class sets, mean",20 to 25,0.16891846826100165,4,1856
+PAM4,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0024390243902439024,1,410
+PAM4,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.04076193590582079,2,666
+PAM4,Baseline + AWGN,"32-class sets, mean",0 to 5,0.1013411443940901,3,882
+PAM4,Baseline + AWGN,"32-class sets, mean",5 to 10,0.2399719618284214,4,1550
+PAM4,Baseline + AWGN,"32-class sets, mean",10 to 15,0.21537875123878117,5,2428
+PAM4,Baseline + AWGN,"32-class sets, mean",15 to 20,0.13864356326528698,5,2184
+PAM4,Baseline + AWGN,"32-class sets, mean",20 to 25,0.15263639497271292,4,1856
+PAM4,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.01951219512195122,1,410
+PAM4,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.686085676913015,2,666
+PAM4,CMAT + AWGN,"32-class sets, mean",0 to 5,0.8763739975191286,3,882
+PAM4,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9282378085098617,4,1550
+PAM4,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9764579111008752,5,2428
+PAM4,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9800652015966138,5,2184
+PAM4,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9877212243020684,4,1856
+QAM16,Baseline,"32-class sets, mean",-10 to -5,0.0,2,394
+QAM16,Baseline,"32-class sets, mean",-5 to 0,0.07520596426084938,2,804
+QAM16,Baseline,"32-class sets, mean",0 to 5,0.2195547865398956,3,1304
+QAM16,Baseline,"32-class sets, mean",5 to 10,0.2932428476380572,4,1328
+QAM16,Baseline,"32-class sets, mean",10 to 15,0.3381294388956232,5,2044
+QAM16,Baseline,"32-class sets, mean",15 to 20,0.36563440370605005,5,1964
+QAM16,Baseline,"32-class sets, mean",20 to 25,0.36162232537897515,4,1952
+QAM16,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0013440860215053765,2,394
+QAM16,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.22174518449756325,2,804
+QAM16,Baseline + AWGN,"32-class sets, mean",0 to 5,0.2367671047725578,3,1304
+QAM16,Baseline + AWGN,"32-class sets, mean",5 to 10,0.29551829673985364,4,1328
+QAM16,Baseline + AWGN,"32-class sets, mean",10 to 15,0.3517500103273912,5,2044
+QAM16,Baseline + AWGN,"32-class sets, mean",15 to 20,0.3839606854382551,5,1964
+QAM16,Baseline + AWGN,"32-class sets, mean",20 to 25,0.3647893133035262,4,1952
+QAM16,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.048142717497556206,2,394
+QAM16,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.45471687166395913,2,804
+QAM16,CMAT + AWGN,"32-class sets, mean",0 to 5,0.6184096523117076,3,1304
+QAM16,CMAT + AWGN,"32-class sets, mean",5 to 10,0.7778321689953427,4,1328
+QAM16,CMAT + AWGN,"32-class sets, mean",10 to 15,0.8391383884407231,5,2044
+QAM16,CMAT + AWGN,"32-class sets, mean",15 to 20,0.8426301623753714,5,1964
+QAM16,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8154149545938258,4,1952
+QAM64,Baseline,"32-class sets, mean",-10 to -5,0.0,1,340
+QAM64,Baseline,"32-class sets, mean",-5 to 0,0.08033769063180828,2,584
+QAM64,Baseline,"32-class sets, mean",0 to 5,0.41932942221048153,3,1138
+QAM64,Baseline,"32-class sets, mean",5 to 10,0.5267219973498568,4,1514
+QAM64,Baseline,"32-class sets, mean",10 to 15,0.4763027747325566,5,2068
+QAM64,Baseline,"32-class sets, mean",15 to 20,0.5722622765893962,5,2052
+QAM64,Baseline,"32-class sets, mean",20 to 25,0.59591295711954,4,1862
+QAM64,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0058823529411764705,1,340
+QAM64,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.286025521319639,2,584
+QAM64,Baseline + AWGN,"32-class sets, mean",0 to 5,0.38509609034473646,3,1138
+QAM64,Baseline + AWGN,"32-class sets, mean",5 to 10,0.478950757538483,4,1514
+QAM64,Baseline + AWGN,"32-class sets, mean",10 to 15,0.44086046244095367,5,2068
+QAM64,Baseline + AWGN,"32-class sets, mean",15 to 20,0.5090369733444747,5,2052
+QAM64,Baseline + AWGN,"32-class sets, mean",20 to 25,0.5515513644840552,4,1862
+QAM64,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.020588235294117647,1,340
+QAM64,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.6556567071272954,2,584
+QAM64,CMAT + AWGN,"32-class sets, mean",0 to 5,0.7030158481192856,3,1138
+QAM64,CMAT + AWGN,"32-class sets, mean",5 to 10,0.8365712415162959,4,1514
+QAM64,CMAT + AWGN,"32-class sets, mean",10 to 15,0.8969551399086644,5,2068
+QAM64,CMAT + AWGN,"32-class sets, mean",15 to 20,0.8929017320902657,5,2052
+QAM64,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8696046396268984,4,1862
+CPFSK,Baseline,"32-class sets, mean",-10 to -5,0.0,1,204
+CPFSK,Baseline,"32-class sets, mean",-5 to 0,0.10836363636363636,2,360
+CPFSK,Baseline,"32-class sets, mean",0 to 5,0.4976090463829032,3,1086
+CPFSK,Baseline,"32-class sets, mean",5 to 10,0.6365957367795603,4,1220
+CPFSK,Baseline,"32-class sets, mean",10 to 15,0.7715446620463733,5,2110
+CPFSK,Baseline,"32-class sets, mean",15 to 20,0.8604280255487226,5,2012
+CPFSK,Baseline,"32-class sets, mean",20 to 25,0.7293067070731462,4,1898
+CPFSK,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0,1,204
+CPFSK,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.33745454545454545,2,360
+CPFSK,Baseline + AWGN,"32-class sets, mean",0 to 5,0.6618862803953337,3,1086
+CPFSK,Baseline + AWGN,"32-class sets, mean",5 to 10,0.6495070901320901,4,1220
+CPFSK,Baseline + AWGN,"32-class sets, mean",10 to 15,0.7590235567106289,5,2110
+CPFSK,Baseline + AWGN,"32-class sets, mean",15 to 20,0.8292803312227687,5,2012
+CPFSK,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7119469599635277,4,1898
+CPFSK,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.029411764705882353,1,204
+CPFSK,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.5841818181818181,2,360
+CPFSK,CMAT + AWGN,"32-class sets, mean",0 to 5,0.962803966012057,3,1086
+CPFSK,CMAT + AWGN,"32-class sets, mean",5 to 10,1.0,4,1220
+CPFSK,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9848684210526315,5,2110
+CPFSK,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9939508506616257,5,2012
+CPFSK,CMAT + AWGN,"32-class sets, mean",20 to 25,0.996826171875,4,1898
+GFSK,Baseline,"32-class sets, mean",-10 to -5,0.0,1,304
+GFSK,Baseline,"32-class sets, mean",-5 to 0,0.4251075011944577,2,456
+GFSK,Baseline,"32-class sets, mean",0 to 5,0.705023731787722,3,1212
+GFSK,Baseline,"32-class sets, mean",5 to 10,0.7292564438987594,4,1320
+GFSK,Baseline,"32-class sets, mean",10 to 15,0.8518054995800671,5,1992
+GFSK,Baseline,"32-class sets, mean",15 to 20,0.7367601451175688,5,2172
+GFSK,Baseline,"32-class sets, mean",20 to 25,0.7801442398925679,4,2022
+GFSK,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0,1,304
+GFSK,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.3653846153846154,2,456
+GFSK,Baseline + AWGN,"32-class sets, mean",0 to 5,0.5713283067297666,3,1212
+GFSK,Baseline + AWGN,"32-class sets, mean",5 to 10,0.6525357804901536,4,1320
+GFSK,Baseline + AWGN,"32-class sets, mean",10 to 15,0.7439573893462422,5,1992
+GFSK,Baseline + AWGN,"32-class sets, mean",15 to 20,0.6491992868539469,5,2172
+GFSK,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7110228598063008,4,2022
+GFSK,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.006578947368421052,1,304
+GFSK,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.8066172957477304,2,456
+GFSK,CMAT + AWGN,"32-class sets, mean",0 to 5,0.967506810572504,3,1212
+GFSK,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9875277356476799,4,1320
+GFSK,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9993788819875776,5,1992
+GFSK,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9960202991452991,5,2172
+GFSK,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9972961242492493,4,2022
+DSB-AM,Baseline,"32-class sets, mean",-10 to -5,,0,0
+DSB-AM,Baseline,"32-class sets, mean",-5 to 0,,0,0
+DSB-AM,Baseline,"32-class sets, mean",0 to 5,,0,0
+DSB-AM,Baseline,"32-class sets, mean",5 to 10,0.045454545454545456,2,54
+DSB-AM,Baseline,"32-class sets, mean",10 to 15,0.1358695652173913,2,216
+DSB-AM,Baseline,"32-class sets, mean",15 to 20,0.4393188854489164,2,1582
+DSB-AM,Baseline,"32-class sets, mean",20 to 25,0.31106009432622334,3,948
+DSB-AM,Baseline + AWGN,"32-class sets, mean",-10 to -5,,0,0
+DSB-AM,Baseline + AWGN,"32-class sets, mean",-5 to 0,,0,0
+DSB-AM,Baseline + AWGN,"32-class sets, mean",0 to 5,,0,0
+DSB-AM,Baseline + AWGN,"32-class sets, mean",5 to 10,0.11363636363636363,2,54
+DSB-AM,Baseline + AWGN,"32-class sets, mean",10 to 15,0.14402173913043478,2,216
+DSB-AM,Baseline + AWGN,"32-class sets, mean",15 to 20,0.4707750613857158,2,1582
+DSB-AM,Baseline + AWGN,"32-class sets, mean",20 to 25,0.36294708875354037,3,948
+DSB-AM,CMAT + AWGN,"32-class sets, mean",-10 to -5,,0,0
+DSB-AM,CMAT + AWGN,"32-class sets, mean",-5 to 0,,0,0
+DSB-AM,CMAT + AWGN,"32-class sets, mean",0 to 5,,0,0
+DSB-AM,CMAT + AWGN,"32-class sets, mean",5 to 10,0.75,2,54
+DSB-AM,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9470108695652174,2,216
+DSB-AM,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9941950464396285,2,1582
+DSB-AM,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9938132357487196,3,948
+SSB-AM,Baseline,"32-class sets, mean",-10 to -5,,0,0
+SSB-AM,Baseline,"32-class sets, mean",-5 to 0,,0,0
+SSB-AM,Baseline,"32-class sets, mean",0 to 5,0.7666666666666667,1,30
+SSB-AM,Baseline,"32-class sets, mean",5 to 10,0.9876543209876543,3,164
+SSB-AM,Baseline,"32-class sets, mean",10 to 15,0.9967700258397932,3,1202
+SSB-AM,Baseline,"32-class sets, mean",15 to 20,0.9980552250544487,2,3086
+SSB-AM,Baseline,"32-class sets, mean",20 to 25,0.9995822890559732,3,998
+SSB-AM,Baseline + AWGN,"32-class sets, mean",-10 to -5,,0,0
+SSB-AM,Baseline + AWGN,"32-class sets, mean",-5 to 0,,0,0
+SSB-AM,Baseline + AWGN,"32-class sets, mean",0 to 5,0.9333333333333333,1,30
+SSB-AM,Baseline + AWGN,"32-class sets, mean",5 to 10,1.0,3,164
+SSB-AM,Baseline + AWGN,"32-class sets, mean",10 to 15,0.9971974363177903,3,1202
+SSB-AM,Baseline + AWGN,"32-class sets, mean",15 to 20,0.9983741026054691,2,3086
+SSB-AM,Baseline + AWGN,"32-class sets, mean",20 to 25,0.9991645781119466,3,998
+SSB-AM,CMAT + AWGN,"32-class sets, mean",-10 to -5,,0,0
+SSB-AM,CMAT + AWGN,"32-class sets, mean",-5 to 0,,0,0
+SSB-AM,CMAT + AWGN,"32-class sets, mean",0 to 5,1.0,1,30
+SSB-AM,CMAT + AWGN,"32-class sets, mean",5 to 10,1.0,3,164
+SSB-AM,CMAT + AWGN,"32-class sets, mean",10 to 15,1.0,3,1202
+SSB-AM,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9993622448979591,2,3086
+SSB-AM,CMAT + AWGN,"32-class sets, mean",20 to 25,1.0,3,998
+WBFM,Baseline,"32-class sets, mean",-10 to -5,,0,0
+WBFM,Baseline,"32-class sets, mean",-5 to 0,0.5713815789473684,2,156
+WBFM,Baseline,"32-class sets, mean",0 to 5,0.904924116539271,3,278
+WBFM,Baseline,"32-class sets, mean",5 to 10,0.942912397026321,3,562
+WBFM,Baseline,"32-class sets, mean",10 to 15,0.8043090062111802,2,1122
+WBFM,Baseline,"32-class sets, mean",15 to 20,0.9618742122771131,3,1792
+WBFM,Baseline,"32-class sets, mean",20 to 25,0.9611384266019722,4,3336
+WBFM,Baseline + AWGN,"32-class sets, mean",-10 to -5,,0,0
+WBFM,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.593421052631579,2,156
+WBFM,Baseline + AWGN,"32-class sets, mean",0 to 5,0.9186883793065249,3,278
+WBFM,Baseline + AWGN,"32-class sets, mean",5 to 10,0.9443188667872212,3,562
+WBFM,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8167507763975155,2,1122
+WBFM,Baseline + AWGN,"32-class sets, mean",15 to 20,0.9600060607312823,3,1792
+WBFM,Baseline + AWGN,"32-class sets, mean",20 to 25,0.9557711579965336,4,3336
+WBFM,CMAT + AWGN,"32-class sets, mean",-10 to -5,,0,0
+WBFM,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.587171052631579,2,156
+WBFM,CMAT + AWGN,"32-class sets, mean",0 to 5,0.946563088512241,3,278
+WBFM,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9457253365481213,3,562
+WBFM,CMAT + AWGN,"32-class sets, mean",10 to 15,0.7937616459627329,2,1122
+WBFM,CMAT + AWGN,"32-class sets, mean",15 to 20,0.960396909027046,3,1792
+WBFM,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9565058634141756,4,3336
+CW,Baseline,"32-class sets, mean",-10 to -5,0.0,2,406
+CW,Baseline,"32-class sets, mean",-5 to 0,0.37109662122110254,2,832
+CW,Baseline,"32-class sets, mean",0 to 5,0.9991525423728813,2,814
+CW,Baseline,"32-class sets, mean",5 to 10,1.0,3,1166
+CW,Baseline,"32-class sets, mean",10 to 15,1.0,4,2078
+CW,Baseline,"32-class sets, mean",15 to 20,1.0,4,2122
+CW,Baseline,"32-class sets, mean",20 to 25,1.0,1,918
+CW,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.1982758620689655,2,406
+CW,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.9376052163604031,2,832
+CW,Baseline + AWGN,"32-class sets, mean",0 to 5,1.0,2,814
+CW,Baseline + AWGN,"32-class sets, mean",5 to 10,1.0,3,1166
+CW,Baseline + AWGN,"32-class sets, mean",10 to 15,1.0,4,2078
+CW,Baseline + AWGN,"32-class sets, mean",15 to 20,1.0,4,2122
+CW,Baseline + AWGN,"32-class sets, mean",20 to 25,1.0,1,918
+CW,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.6609195402298851,2,406
+CW,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.9946769413159455,2,832
+CW,CMAT + AWGN,"32-class sets, mean",0 to 5,1.0,2,814
+CW,CMAT + AWGN,"32-class sets, mean",5 to 10,1.0,3,1166
+CW,CMAT + AWGN,"32-class sets, mean",10 to 15,1.0,4,2078
+CW,CMAT + AWGN,"32-class sets, mean",15 to 20,1.0,4,2122
+CW,CMAT + AWGN,"32-class sets, mean",20 to 25,1.0,1,918
+Costas,Baseline,"32-class sets, mean",-10 to -5,0.0,2,480
+Costas,Baseline,"32-class sets, mean",-5 to 0,0.12733100233100234,2,826
+Costas,Baseline,"32-class sets, mean",0 to 5,0.6750195360195361,3,1002
+Costas,Baseline,"32-class sets, mean",5 to 10,0.7911795338900425,4,1404
+Costas,Baseline,"32-class sets, mean",10 to 15,0.9232764538255542,4,2100
+Costas,Baseline,"32-class sets, mean",15 to 20,0.9403935185185186,2,1240
+Costas,Baseline,"32-class sets, mean",20 to 25,0.905829596412556,1,446
+Costas,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.215625,2,480
+Costas,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.6656260406260406,2,826
+Costas,Baseline + AWGN,"32-class sets, mean",0 to 5,0.9093833943833944,3,1002
+Costas,Baseline + AWGN,"32-class sets, mean",5 to 10,0.9067895891813468,4,1404
+Costas,Baseline + AWGN,"32-class sets, mean",10 to 15,0.9751972470265797,4,2100
+Costas,Baseline + AWGN,"32-class sets, mean",15 to 20,0.987037037037037,2,1240
+Costas,Baseline + AWGN,"32-class sets, mean",20 to 25,0.9887892376681614,1,446
+Costas,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.478125,2,480
+Costas,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.8268814518814518,2,826
+Costas,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9203724053724054,3,1002
+Costas,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9162378623913094,4,1404
+Costas,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9799134035188906,4,2100
+Costas,CMAT + AWGN,"32-class sets, mean",15 to 20,0.986574074074074,2,1240
+Costas,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9887892376681614,1,446
+FH-CW,Baseline,"32-class sets, mean",-10 to -5,0.0007473841554559044,3,518
+FH-CW,Baseline,"32-class sets, mean",-5 to 0,0.3111468545751634,3,882
+FH-CW,Baseline,"32-class sets, mean",0 to 5,0.667648685798828,4,1168
+FH-CW,Baseline,"32-class sets, mean",5 to 10,0.7643411427977256,5,1486
+FH-CW,Baseline,"32-class sets, mean",10 to 15,0.8120077572700474,5,2126
+FH-CW,Baseline,"32-class sets, mean",15 to 20,0.829488185653296,4,1892
+FH-CW,Baseline,"32-class sets, mean",20 to 25,0.8728461680703348,2,976
+FH-CW,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.09912613544900539,3,518
+FH-CW,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.5663011416687888,3,882
+FH-CW,Baseline + AWGN,"32-class sets, mean",0 to 5,0.7908311155862964,4,1168
+FH-CW,Baseline + AWGN,"32-class sets, mean",5 to 10,0.7860449919825752,5,1486
+FH-CW,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8267844920199462,5,2126
+FH-CW,Baseline + AWGN,"32-class sets, mean",15 to 20,0.8918978532200095,4,1892
+FH-CW,Baseline + AWGN,"32-class sets, mean",20 to 25,0.9285095903306605,2,976
+FH-CW,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.2926583879498677,3,518
+FH-CW,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.7214009183218743,3,882
+FH-CW,CMAT + AWGN,"32-class sets, mean",0 to 5,0.8381356859312974,4,1168
+FH-CW,CMAT + AWGN,"32-class sets, mean",5 to 10,0.7935036051048832,5,1486
+FH-CW,CMAT + AWGN,"32-class sets, mean",10 to 15,0.8671767086090357,5,2126
+FH-CW,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9100287971255714,4,1892
+FH-CW,CMAT + AWGN,"32-class sets, mean",20 to 25,0.904302620740666,2,976
+LFM-Single,Baseline,"32-class sets, mean",-10 to -5,0.0009363295880149813,2,710
+LFM-Single,Baseline,"32-class sets, mean",-5 to 0,0.23297827903091062,2,922
+LFM-Single,Baseline,"32-class sets, mean",0 to 5,0.677417450859501,3,1098
+LFM-Single,Baseline,"32-class sets, mean",5 to 10,0.6804383732923776,5,1646
+LFM-Single,Baseline,"32-class sets, mean",10 to 15,0.8086617925237493,4,2020
+LFM-Single,Baseline,"32-class sets, mean",15 to 20,0.7699021815641343,4,1638
+LFM-Single,Baseline,"32-class sets, mean",20 to 25,0.6872573600776448,2,650
+LFM-Single,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.22588951310861421,2,710
+LFM-Single,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.5948868383078909,2,922
+LFM-Single,Baseline + AWGN,"32-class sets, mean",0 to 5,0.744200955325009,3,1098
+LFM-Single,Baseline + AWGN,"32-class sets, mean",5 to 10,0.7290595042013216,5,1646
+LFM-Single,Baseline + AWGN,"32-class sets, mean",10 to 15,0.8091233303239838,4,2020
+LFM-Single,Baseline + AWGN,"32-class sets, mean",15 to 20,0.7920934791763821,4,1638
+LFM-Single,Baseline + AWGN,"32-class sets, mean",20 to 25,0.6786234228405047,2,650
+LFM-Single,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.3303328226081035,2,710
+LFM-Single,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.8085127591706539,2,922
+LFM-Single,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9182284744311535,3,1098
+LFM-Single,CMAT + AWGN,"32-class sets, mean",5 to 10,0.8852515161443163,5,1646
+LFM-Single,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9524698907468865,4,2020
+LFM-Single,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9732641766050767,4,1638
+LFM-Single,CMAT + AWGN,"32-class sets, mean",20 to 25,0.9368934001941119,2,650
+LFM-Repeated,Baseline,"32-class sets, mean",-10 to -5,0.0,2,852
+LFM-Repeated,Baseline,"32-class sets, mean",-5 to 0,0.017378691983122363,3,1156
+LFM-Repeated,Baseline,"32-class sets, mean",0 to 5,0.10002396450383433,5,1168
+LFM-Repeated,Baseline,"32-class sets, mean",5 to 10,0.24680299624989893,4,1618
+LFM-Repeated,Baseline,"32-class sets, mean",10 to 15,0.20242787689666517,4,2172
+LFM-Repeated,Baseline,"32-class sets, mean",15 to 20,0.19764209697509472,3,1472
+LFM-Repeated,Baseline,"32-class sets, mean",20 to 25,0.1954674220963173,1,706
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.27534052543754123,2,852
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.5205608298171589,3,1156
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",0 to 5,0.6306695424071267,5,1168
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",5 to 10,0.668400269019738,4,1618
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",10 to 15,0.7426102979028316,4,2172
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",15 to 20,0.7523074018858061,3,1472
+LFM-Repeated,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7365439093484419,1,706
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.4285769723310955,2,852
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.6185206495333078,3,1156
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",0 to 5,0.6326040662166506,5,1168
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",5 to 10,0.6899997008526999,4,1618
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",10 to 15,0.7777845685526223,4,2172
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",15 to 20,0.8766084532130342,3,1472
+LFM-Repeated,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8371104815864022,1,706
+Phase-Coded-Binary,Baseline,"32-class sets, mean",-10 to -5,0.0,3,1120
+Phase-Coded-Binary,Baseline,"32-class sets, mean",-5 to 0,0.014605236572356151,5,1306
+Phase-Coded-Binary,Baseline,"32-class sets, mean",0 to 5,0.06926377071845029,6,1572
+Phase-Coded-Binary,Baseline,"32-class sets, mean",5 to 10,0.1044651135759879,4,1492
+Phase-Coded-Binary,Baseline,"32-class sets, mean",10 to 15,0.18368928156174152,4,1672
+Phase-Coded-Binary,Baseline,"32-class sets, mean",15 to 20,0.2601864640883978,3,868
+Phase-Coded-Binary,Baseline,"32-class sets, mean",20 to 25,0.1996124031007752,1,516
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.0651866907218106,3,1120
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.16277145844709517,5,1306
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",0 to 5,0.21257468729204285,6,1572
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",5 to 10,0.20844720395886784,4,1492
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",10 to 15,0.2562704354074707,4,1672
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",15 to 20,0.22499835569586954,3,868
+Phase-Coded-Binary,Baseline + AWGN,"32-class sets, mean",20 to 25,0.25,1,516
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.42693620467014765,3,1120
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.7696333797543409,5,1306
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",0 to 5,0.8688325676238681,6,1572
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",5 to 10,0.854555090527138,4,1492
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",10 to 15,0.8612130455114113,4,1672
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9464450144698763,3,868
+Phase-Coded-Binary,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8798449612403101,1,516
+Polyphase-Coded,Baseline,"32-class sets, mean",-10 to -5,0.0,3,868
+Polyphase-Coded,Baseline,"32-class sets, mean",-5 to 0,0.03281648515609059,5,1256
+Polyphase-Coded,Baseline,"32-class sets, mean",0 to 5,0.20774218539349856,6,1332
+Polyphase-Coded,Baseline,"32-class sets, mean",5 to 10,0.2800572098775196,4,1380
+Polyphase-Coded,Baseline,"32-class sets, mean",10 to 15,0.6471517549463132,4,1470
+Polyphase-Coded,Baseline,"32-class sets, mean",15 to 20,0.688017248949038,3,918
+Polyphase-Coded,Baseline,"32-class sets, mean",20 to 25,0.48484848484848486,1,396
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.27922341135572815,3,868
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.5108863155792666,5,1256
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",0 to 5,0.6273765270717154,6,1332
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",5 to 10,0.6185687302245486,4,1380
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",10 to 15,0.7975954696857737,4,1470
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",15 to 20,0.8217206142228369,3,918
+Polyphase-Coded,Baseline + AWGN,"32-class sets, mean",20 to 25,0.7070707070707071,1,396
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.42680224941661243,3,868
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.6972539409843894,5,1256
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",0 to 5,0.8452434389695652,6,1332
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",5 to 10,0.8027681334788194,4,1380
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9236403686802044,4,1470
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9588972307287036,3,918
+Polyphase-Coded,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8686868686868687,1,396
+Pulsed-CW,Baseline,"32-class sets, mean",-10 to -5,0.0,3,1072
+Pulsed-CW,Baseline,"32-class sets, mean",-5 to 0,0.0014534883720930232,4,838
+Pulsed-CW,Baseline,"32-class sets, mean",0 to 5,0.0017769607843137255,4,1058
+Pulsed-CW,Baseline,"32-class sets, mean",5 to 10,0.015540934475360705,4,1980
+Pulsed-CW,Baseline,"32-class sets, mean",10 to 15,0.02145619515097427,3,992
+Pulsed-CW,Baseline,"32-class sets, mean",15 to 20,0.008264462809917356,1,484
+Pulsed-CW,Baseline,"32-class sets, mean",20 to 25,0.011904761904761904,1,420
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",-10 to -5,0.4739197530864197,3,1072
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",-5 to 0,0.39279516994633273,4,838
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",0 to 5,0.35634948501872654,4,1058
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",5 to 10,0.34645010726977943,4,1980
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",10 to 15,0.3757251227130745,3,992
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",15 to 20,0.3450413223140496,1,484
+Pulsed-CW,Baseline + AWGN,"32-class sets, mean",20 to 25,0.29285714285714287,1,420
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",-10 to -5,0.823070987654321,3,1072
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",-5 to 0,0.9479733154442457,4,838
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",0 to 5,0.9338782633840053,4,1058
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",5 to 10,0.9441284125710354,4,1980
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",10 to 15,0.9882046705339879,3,992
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",15 to 20,0.9504132231404959,1,484
+Pulsed-CW,CMAT + AWGN,"32-class sets, mean",20 to 25,0.8857142857142857,1,420

@@ -1,0 +1,7 @@
+name in this packet,used for,run,training channels,training AWGN,best epoch,"synthetic val, clean","synthetic val, AWGN","synthetic val, InH channels + AWGN","synthetic val, POWDER 10-09 channels + AWGN","synthetic val, POWDER 10-23 channels + AWGN","synthetic val, POWDER 11-07 channels + AWGN"
+Baseline,"InH; POWDER 10-16, 10-23, 11-07",nz_inh_noaug,none,none,59,0.9527633622485701,0.8329482177355203,0.5625402477366567,0.4678396908973825,0.5524262282662222,0.5943596348346528
+Baseline + AWGN,"InH; POWDER 10-16, 10-23, 11-07",nz_inh_baseline,none,0 to 30 dB,111,0.9413614152051214,0.9530853441418236,0.645744156975643,0.5406454789954165,0.6210651918633282,0.6730747376794576
+CMAT + AWGN,InH,nz_inh_cmat,"InH, 3,453 estimates; not applied to noise",0 to 30 dB,120,0.9401871283003144,0.9355278609038221,0.9488995795295276,,,
+CMAT + AWGN,POWDER 10-16,nz_ota_cmat,"POWDER 10-09, 126 estimates; not applied to noise",0 to 30 dB,119,0.831546649494299,0.8261297776430926,,0.9529906435849843,,
+CMAT + AWGN,POWDER 10-23,nz_p1023_cmat,"POWDER 10-23, 135 estimates; not applied to noise",0 to 30 dB,113,0.908405621425054,0.9110951172392894,,,0.9526686616917307,
+CMAT + AWGN,POWDER 11-07,nz_p1107_cmat,"POWDER 11-07, 135 estimates; not applied to noise",0 to 30 dB,119,0.947668472290617,0.9416644569870071,,,,0.9596386226751014

@@ -1,0 +1,57 @@
+panel,model,snr_bin_db,accuracy,observations
+"Package A, training payloads",Baseline + AWGN,-10 to -5,0.22816166883963493,3068
+"Package A, training payloads",Baseline + AWGN,-5 to 0,0.40051311288483465,10524
+"Package A, training payloads",Baseline + AWGN,0 to 5,0.5730542452830188,16960
+"Package A, training payloads",Baseline + AWGN,5 to 10,0.5445037445123526,23234
+"Package A, training payloads",Baseline + AWGN,10 to 15,0.645079365079365,22050
+"Package A, training payloads",Baseline + AWGN,15 to 20,0.641503830848726,33674
+"Package A, training payloads",Baseline + AWGN,20 to 25,0.6742449385994026,24104
+"Package A, training payloads",Random phase + AWGN,-10 to -5,0.35495436766623206,3068
+"Package A, training payloads",Random phase + AWGN,-5 to 0,0.6003420752565565,10524
+"Package A, training payloads",Random phase + AWGN,0 to 5,0.8349056603773585,16960
+"Package A, training payloads",Random phase + AWGN,5 to 10,0.8269346647155031,23234
+"Package A, training payloads",Random phase + AWGN,10 to 15,0.9164625850340136,22050
+"Package A, training payloads",Random phase + AWGN,15 to 20,0.9233236324760943,33674
+"Package A, training payloads",Random phase + AWGN,20 to 25,0.9613757052771325,24104
+"Package A, training payloads",CMAT + AWGN,-10 to -5,0.38885267275097785,3068
+"Package A, training payloads",CMAT + AWGN,-5 to 0,0.580862789813759,10524
+"Package A, training payloads",CMAT + AWGN,0 to 5,0.872877358490566,16960
+"Package A, training payloads",CMAT + AWGN,5 to 10,0.9187397779116812,23234
+"Package A, training payloads",CMAT + AWGN,10 to 15,0.9387755102040817,22050
+"Package A, training payloads",CMAT + AWGN,15 to 20,0.9609491001959969,33674
+"Package A, training payloads",CMAT + AWGN,20 to 25,0.9703368735479588,24104
+"Package A, training payloads","CMAT + AWGN, held-out runs",-10 to -5,0.3833116036505867,3068
+"Package A, training payloads","CMAT + AWGN, held-out runs",-5 to 0,0.5510262257696693,10524
+"Package A, training payloads","CMAT + AWGN, held-out runs",0 to 5,0.8379127358490566,16960
+"Package A, training payloads","CMAT + AWGN, held-out runs",5 to 10,0.8619695274167168,23234
+"Package A, training payloads","CMAT + AWGN, held-out runs",10 to 15,0.9295691609977325,22050
+"Package A, training payloads","CMAT + AWGN, held-out runs",15 to 20,0.9534952782562214,33674
+"Package A, training payloads","CMAT + AWGN, held-out runs",20 to 25,0.9582641885164288,24104
+"Package B, independent payloads",Baseline + AWGN,-10 to -5,,62
+"Package B, independent payloads",Baseline + AWGN,-5 to 0,0.3232724384432089,2518
+"Package B, independent payloads",Baseline + AWGN,0 to 5,0.5219231932264893,6614
+"Package B, independent payloads",Baseline + AWGN,5 to 10,0.4990476190476191,9450
+"Package B, independent payloads",Baseline + AWGN,10 to 15,0.5521158129175947,13470
+"Package B, independent payloads",Baseline + AWGN,15 to 20,0.6480288097043214,15828
+"Package B, independent payloads",Baseline + AWGN,20 to 25,0.602551275637819,11994
+"Package B, independent payloads",Random phase + AWGN,-10 to -5,,62
+"Package B, independent payloads",Random phase + AWGN,-5 to 0,0.4459888800635425,2518
+"Package B, independent payloads",Random phase + AWGN,0 to 5,0.7295131539159359,6614
+"Package B, independent payloads",Random phase + AWGN,5 to 10,0.7065608465608466,9450
+"Package B, independent payloads",Random phase + AWGN,10 to 15,0.7951744617668893,13470
+"Package B, independent payloads",Random phase + AWGN,15 to 20,0.8491913065453627,15828
+"Package B, independent payloads",Random phase + AWGN,20 to 25,0.8452559613139903,11994
+"Package B, independent payloads",CMAT + AWGN,-10 to -5,,62
+"Package B, independent payloads",CMAT + AWGN,-5 to 0,0.46505162827640983,2518
+"Package B, independent payloads",CMAT + AWGN,0 to 5,0.745993347444814,6614
+"Package B, independent payloads",CMAT + AWGN,5 to 10,0.8115343915343916,9450
+"Package B, independent payloads",CMAT + AWGN,10 to 15,0.8353377876763177,13470
+"Package B, independent payloads",CMAT + AWGN,15 to 20,0.8915213545615365,15828
+"Package B, independent payloads",CMAT + AWGN,20 to 25,0.8555110888777723,11994
+"Package B, independent payloads","CMAT + AWGN, held-out runs",-10 to -5,,62
+"Package B, independent payloads","CMAT + AWGN, held-out runs",-5 to 0,0.403494837172359,2518
+"Package B, independent payloads","CMAT + AWGN, held-out runs",0 to 5,0.6895978228001209,6614
+"Package B, independent payloads","CMAT + AWGN, held-out runs",5 to 10,0.8064550264550264,9450
+"Package B, independent payloads","CMAT + AWGN, held-out runs",10 to 15,0.8263548626577579,13470
+"Package B, independent payloads","CMAT + AWGN, held-out runs",15 to 20,0.8903841293909528,15828
+"Package B, independent payloads","CMAT + AWGN, held-out runs",20 to 25,0.85901283975321,11994

@@ -1,0 +1,21 @@
+test,model,accuracy
+"synthetic validation, clean",Baseline,0.95439453125
+"synthetic validation, + AWGN",Baseline,0.83490234375
+"synthetic validation, + channels + AWGN",Baseline,0.5533203125
+"real captures, package A",Baseline,0.5344510572410123
+"real captures, package B",Baseline,0.5521156631491827
+"synthetic validation, clean",Baseline + AWGN,0.92630859375
+"synthetic validation, + AWGN",Baseline + AWGN,0.948359375
+"synthetic validation, + channels + AWGN",Baseline + AWGN,0.6234375
+"real captures, package A",Baseline + AWGN,0.6047079885808293
+"real captures, package B",Baseline + AWGN,0.5682935030002069
+"synthetic validation, clean",Random phase + AWGN,0.94150390625
+"synthetic validation, + AWGN",Random phase + AWGN,0.96080078125
+"synthetic validation, + channels + AWGN",Random phase + AWGN,0.90703125
+"real captures, package A",Random phase + AWGN,0.8824877824551217
+"real captures, package B",Random phase + AWGN,0.7951194909993793
+"synthetic validation, clean",CMAT + AWGN,0.934375
+"synthetic validation, + AWGN",CMAT + AWGN,0.9433203125
+"synthetic validation, + channels + AWGN",CMAT + AWGN,0.9526171875
+"real captures, package A",CMAT + AWGN,0.9096869405332172
+"real captures, package B",CMAT + AWGN,0.8328677839851024

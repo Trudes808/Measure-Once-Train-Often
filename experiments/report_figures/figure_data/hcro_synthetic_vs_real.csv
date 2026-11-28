@@ -1,0 +1,16 @@
+test,model,accuracy
+"synthetic validation, clean",Baseline,0.9952083333333334
+"synthetic validation, + AWGN",Baseline,0.960125
+"synthetic validation, + channels + AWGN",Baseline,0.654
+"real captures, SNR ≥ 0 dB",Baseline,0.5899319001201763
+"real captures, all windows",Baseline,0.5120901696232754
+"synthetic validation, clean",Baseline + AWGN,0.9957083333333333
+"synthetic validation, + AWGN",Baseline + AWGN,0.9930833333333333
+"synthetic validation, + channels + AWGN",Baseline + AWGN,0.6970416666666667
+"real captures, SNR ≥ 0 dB",Baseline + AWGN,0.6837027640539458
+"real captures, all windows",Baseline + AWGN,0.5914188945337442
+"synthetic validation, clean",CMAT + AWGN,0.9810833333333333
+"synthetic validation, + AWGN",CMAT + AWGN,0.9832083333333334
+"synthetic validation, + channels + AWGN",CMAT + AWGN,0.982125
+"real captures, SNR ≥ 0 dB",CMAT + AWGN,0.924355721725197
+"real captures, all windows",CMAT + AWGN,0.8303212015213348

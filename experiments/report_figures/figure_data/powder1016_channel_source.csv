@@ -1,0 +1,13 @@
+test_set,model,family,accuracy,observations
+Moran TX,Baseline + AWGN,no measured channels,0.5746762589928057,6950
+Moran TX,Random phase + AWGN,no measured channels,0.9158273381294963,6950
+Moran TX,"CMAT + AWGN, InH lab channels",library from another site or campaign,0.8916546762589928,6950
+Moran TX,"CMAT + AWGN, all POWDER 10-09 links",the campaign's own library or a part of it,0.9231654676258992,6950
+Moran TX,"CMAT + AWGN, Moran-TX links only",the campaign's own library or a part of it,0.935251798561151,6950
+Moran TX,"CMAT + AWGN, USTAR-TX links only",the campaign's own library or a part of it,0.8087769784172661,6950
+USTAR TX,Baseline + AWGN,no measured channels,0.5691176470588235,1360
+USTAR TX,Random phase + AWGN,no measured channels,0.7477941176470588,1360
+USTAR TX,"CMAT + AWGN, InH lab channels",library from another site or campaign,0.7941176470588235,1360
+USTAR TX,"CMAT + AWGN, all POWDER 10-09 links",the campaign's own library or a part of it,0.9294117647058824,1360
+USTAR TX,"CMAT + AWGN, Moran-TX links only",the campaign's own library or a part of it,0.9125,1360
+USTAR TX,"CMAT + AWGN, USTAR-TX links only",the campaign's own library or a part of it,0.7919117647058823,1360

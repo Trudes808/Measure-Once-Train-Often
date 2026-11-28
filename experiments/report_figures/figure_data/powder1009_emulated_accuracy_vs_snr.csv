@@ -1,0 +1,65 @@
+panel,model,snr_db,accuracy,observations
+Held-out measured channels + AWGN,Baseline,-10.0,0.16833333333333333,4800
+Held-out measured channels + AWGN,Baseline,-5.0,0.17770833333333333,4800
+Held-out measured channels + AWGN,Baseline,0.0,0.30604166666666666,4800
+Held-out measured channels + AWGN,Baseline,5.0,0.5070833333333333,4800
+Held-out measured channels + AWGN,Baseline,10.0,0.5714583333333333,4800
+Held-out measured channels + AWGN,Baseline,15.0,0.6039583333333334,4800
+Held-out measured channels + AWGN,Baseline,20.0,0.6085416666666666,4800
+Held-out measured channels + AWGN,Baseline,25.0,0.6202083333333334,4800
+Held-out measured channels + AWGN,Baseline + AWGN,-10.0,0.19645833333333335,4800
+Held-out measured channels + AWGN,Baseline + AWGN,-5.0,0.3225,4800
+Held-out measured channels + AWGN,Baseline + AWGN,0.0,0.5664583333333333,4800
+Held-out measured channels + AWGN,Baseline + AWGN,5.0,0.6222916666666667,4800
+Held-out measured channels + AWGN,Baseline + AWGN,10.0,0.6197916666666666,4800
+Held-out measured channels + AWGN,Baseline + AWGN,15.0,0.6258333333333334,4800
+Held-out measured channels + AWGN,Baseline + AWGN,20.0,0.62125,4800
+Held-out measured channels + AWGN,Baseline + AWGN,25.0,0.6308333333333334,4800
+Held-out measured channels + AWGN,CMAT + AWGN,-10.0,0.18895833333333334,4800
+Held-out measured channels + AWGN,CMAT + AWGN,-5.0,0.3460416666666667,4800
+Held-out measured channels + AWGN,CMAT + AWGN,0.0,0.6472916666666667,4800
+Held-out measured channels + AWGN,CMAT + AWGN,5.0,0.753125,4800
+Held-out measured channels + AWGN,CMAT + AWGN,10.0,0.7777083333333333,4800
+Held-out measured channels + AWGN,CMAT + AWGN,15.0,0.7935416666666667,4800
+Held-out measured channels + AWGN,CMAT + AWGN,20.0,0.793125,4800
+Held-out measured channels + AWGN,CMAT + AWGN,25.0,0.780625,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",-10.0,0.16708333333333333,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",-5.0,0.24583333333333332,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",0.0,0.7102083333333333,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",5.0,0.8660416666666667,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",10.0,0.8789583333333333,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",15.0,0.8845833333333334,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",20.0,0.8891666666666667,4800
+Held-out measured channels + AWGN,"CMAT + AWGN, HCRO channels",25.0,0.8839583333333333,4800
+AWGN only,Baseline,-10.0,0.16770833333333332,4800
+AWGN only,Baseline,-5.0,0.231875,4800
+AWGN only,Baseline,0.0,0.51,4800
+AWGN only,Baseline,5.0,0.8141666666666667,4800
+AWGN only,Baseline,10.0,0.925625,4800
+AWGN only,Baseline,15.0,0.9752083333333333,4800
+AWGN only,Baseline,20.0,0.9939583333333334,4800
+AWGN only,Baseline,25.0,0.9945833333333334,4800
+AWGN only,Baseline + AWGN,-10.0,0.205,4800
+AWGN only,Baseline + AWGN,-5.0,0.5039583333333333,4800
+AWGN only,Baseline + AWGN,0.0,0.89875,4800
+AWGN only,Baseline + AWGN,5.0,0.9858333333333333,4800
+AWGN only,Baseline + AWGN,10.0,0.991875,4800
+AWGN only,Baseline + AWGN,15.0,0.9945833333333334,4800
+AWGN only,Baseline + AWGN,20.0,0.9975,4800
+AWGN only,Baseline + AWGN,25.0,0.9964583333333333,4800
+AWGN only,CMAT + AWGN,-10.0,0.17895833333333333,4800
+AWGN only,CMAT + AWGN,-5.0,0.2789583333333333,4800
+AWGN only,CMAT + AWGN,0.0,0.5316666666666666,4800
+AWGN only,CMAT + AWGN,5.0,0.7239583333333334,4800
+AWGN only,CMAT + AWGN,10.0,0.765,4800
+AWGN only,CMAT + AWGN,15.0,0.7685416666666667,4800
+AWGN only,CMAT + AWGN,20.0,0.7733333333333333,4800
+AWGN only,CMAT + AWGN,25.0,0.7525,4800
+AWGN only,"CMAT + AWGN, HCRO channels",-10.0,0.16041666666666668,4800
+AWGN only,"CMAT + AWGN, HCRO channels",-5.0,0.24395833333333333,4800
+AWGN only,"CMAT + AWGN, HCRO channels",0.0,0.8329166666666666,4800
+AWGN only,"CMAT + AWGN, HCRO channels",5.0,0.9660416666666667,4800
+AWGN only,"CMAT + AWGN, HCRO channels",10.0,0.9847916666666666,4800
+AWGN only,"CMAT + AWGN, HCRO channels",15.0,0.9870833333333333,4800
+AWGN only,"CMAT + AWGN, HCRO channels",20.0,0.9889583333333334,4800
+AWGN only,"CMAT + AWGN, HCRO channels",25.0,0.9816666666666667,4800

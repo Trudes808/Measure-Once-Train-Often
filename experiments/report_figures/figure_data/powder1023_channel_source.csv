@@ -1,0 +1,22 @@
+test_set,model,family,accuracy,observations
+Moran → USTAR roof,Baseline + AWGN,no measured channels,0.6657927852348994,19072
+Moran → USTAR roof,Random phase + AWGN,no measured channels,0.9534395973154363,19072
+Moran → USTAR roof,"CMAT + AWGN, InH lab channels",library from another site or campaign,0.940174077181208,19072
+Moran → USTAR roof,"CMAT + AWGN, POWDER 10-09 channels",library from another site or campaign,0.8340499161073825,19072
+Moran → USTAR roof,"CMAT + AWGN, all three 10-23 links",the campaign's own library or a part of it,0.9456270973154363,19072
+Moran → USTAR roof,"CMAT + AWGN, Moran → USTAR roof only",the campaign's own library or a part of it,0.7593330536912751,19072
+Moran → USTAR roof,"CMAT + AWGN, EBC ↔ Guesthouse only",the campaign's own library or a part of it,0.9146916946308725,19072
+EBC → Guesthouse,Baseline + AWGN,no measured channels,0.6618566833452466,22384
+EBC → Guesthouse,Random phase + AWGN,no measured channels,0.9433970693352395,22384
+EBC → Guesthouse,"CMAT + AWGN, InH lab channels",library from another site or campaign,0.9211043602573267,22384
+EBC → Guesthouse,"CMAT + AWGN, POWDER 10-09 channels",library from another site or campaign,0.8006165117941386,22384
+EBC → Guesthouse,"CMAT + AWGN, all three 10-23 links",the campaign's own library or a part of it,0.945228734810579,22384
+EBC → Guesthouse,"CMAT + AWGN, Moran → USTAR roof only",the campaign's own library or a part of it,0.7001429592566119,22384
+EBC → Guesthouse,"CMAT + AWGN, EBC ↔ Guesthouse only",the campaign's own library or a part of it,0.9398230879199428,22384
+Guesthouse → EBC,Baseline + AWGN,no measured channels,0.66426043219076,21472
+Guesthouse → EBC,Random phase + AWGN,no measured channels,0.9365219821162444,21472
+Guesthouse → EBC,"CMAT + AWGN, InH lab channels",library from another site or campaign,0.9201285394932935,21472
+Guesthouse → EBC,"CMAT + AWGN, POWDER 10-09 channels",library from another site or campaign,0.8347149776453056,21472
+Guesthouse → EBC,"CMAT + AWGN, all three 10-23 links",the campaign's own library or a part of it,0.93549739195231,21472
+Guesthouse → EBC,"CMAT + AWGN, Moran → USTAR roof only",the campaign's own library or a part of it,0.7017511177347243,21472
+Guesthouse → EBC,"CMAT + AWGN, EBC ↔ Guesthouse only",the campaign's own library or a part of it,0.9406669150521609,21472

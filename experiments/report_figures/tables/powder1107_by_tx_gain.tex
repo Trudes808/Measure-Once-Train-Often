@@ -1,0 +1,25 @@
+% POWDER 2026-11-07: accuracy per link and TX gain setting
+% needs \usepackage{booktabs}; wrap in table / table* and add \caption, \label
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+link & TX gain, dB & median SINR, dB & observations & Baseline & Baseline + AWGN & Random phase + AWGN & CMAT + AWGN & CMAT + AWGN, AWGN 5 to 30 dB & CMAT + AWGN, 10-23 channels & CMAT + AWGN, 10-09 channels, AWGN $-$10 to 30 dB \\
+\midrule
+Moran $\rightarrow$ USTAR roof & 40 & -15.9 & 19,248 & 4.4\% & 9.0\% & 10.4\% & 10.0\% & 8.6\% & 10.1\% & 14.8\% \\
+Moran $\rightarrow$ USTAR roof & 45 & -12.2 & 18,992 & 8.0\% & 13.2\% & 16.0\% & 16.0\% & 12.4\% & 15.9\% & 28.5\% \\
+Moran $\rightarrow$ USTAR roof & 50 & -7.6 & 19,024 & 12.9\% & 24.9\% & 35.7\% & 35.7\% & 26.2\% & 36.1\% & 48.4\% \\
+Moran $\rightarrow$ USTAR roof & 55 & -2.8 & 18,656 & 24.9\% & 45.0\% & 66.9\% & 65.3\% & 53.9\% & 65.2\% & 64.4\% \\
+Moran $\rightarrow$ USTAR roof & 60 & 2.7 & 19,008 & 45.8\% & 58.4\% & 86.2\% & 85.0\% & 82.6\% & 83.5\% & 75.4\% \\
+Moran $\rightarrow$ USTAR roof & 65 & 6.8 & 19,088 & 56.7\% & 64.6\% & 93.5\% & 92.6\% & 92.9\% & 91.5\% & 78.7\% \\
+Moran $\rightarrow$ USTAR roof & 70 & 12.5 & 18,480 & 59.9\% & 65.9\% & 95.7\% & 95.3\% & 95.5\% & 94.1\% & 80.7\% \\
+Moran $\rightarrow$ USTAR roof & 75 & 16.0 & 18,896 & 60.6\% & 66.3\% & 95.8\% & 95.3\% & 95.7\% & 94.2\% & 80.6\% \\
+EBC $\rightarrow$ Guesthouse & 55 & -13.2 & 11,888 & 7.1\% & 10.8\% & 13.4\% & 13.8\% & 10.6\% & 13.0\% & 25.7\% \\
+EBC $\rightarrow$ Guesthouse & 60 & -7.4 & 18,880 & 13.8\% & 24.9\% & 35.7\% & 36.6\% & 28.1\% & 36.3\% & 51.9\% \\
+EBC $\rightarrow$ Guesthouse & 65 & -3.6 & 19,088 & 21.8\% & 36.8\% & 56.0\% & 56.1\% & 46.1\% & 55.7\% & 65.7\% \\
+EBC $\rightarrow$ Guesthouse & 70 & 2.0 & 18,784 & 39.8\% & 53.5\% & 79.4\% & 79.0\% & 73.7\% & 78.4\% & 76.1\% \\
+EBC $\rightarrow$ Guesthouse & 75 & 6.2 & 19,264 & 50.4\% & 61.0\% & 90.2\% & 89.3\% & 86.2\% & 89.2\% & 78.6\% \\
+Guesthouse $\rightarrow$ EBC & 60 & -10.9 & 18,832 & 9.0\% & 15.8\% & 20.2\% & 20.3\% & 13.7\% & 19.4\% & 34.8\% \\
+Guesthouse $\rightarrow$ EBC & 65 & -6.1 & 19,168 & 15.1\% & 30.4\% & 43.8\% & 43.8\% & 33.4\% & 43.5\% & 54.5\% \\
+Guesthouse $\rightarrow$ EBC & 70 & -0.9 & 18,704 & 32.0\% & 48.7\% & 72.5\% & 72.2\% & 63.9\% & 71.6\% & 70.9\% \\
+Guesthouse $\rightarrow$ EBC & 75 & 3.3 & 19,008 & 46.6\% & 58.4\% & 88.1\% & 86.9\% & 84.0\% & 86.3\% & 77.4\% \\
+\bottomrule
+\end{tabular}
