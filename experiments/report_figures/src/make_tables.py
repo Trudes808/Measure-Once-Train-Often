@@ -420,7 +420,7 @@ def all_days_tables(recs, classes, pre, six=None):
     df = pd.DataFrame({'waveform': [short(c) for c in classes], 'observations': [int((P['y'] == i).sum()) for i in range(k)], **rec})
     df['CMAT gain over Baseline + AWGN, points'] = 100 * (df[CM] - df[BA])
     emit(pre + 'powder_all_days_recall_per_waveform', df,
-         'POWDER, all days pooled: recall per ' + ('class of the noise-class models at SINR \u2265 0 dB (noise: every noise window)'
+         'POWDER, all days pooled: recall per ' + ('class of the noise-class models at SINR \u2265 0 dB (noise: every noise observation)'
                                                    if has_noise else 'waveform at SINR \u2265 0 dB'),
          pct=ROLES, fmt={'observations': INT, 'CMAT gain over Baseline + AWGN, points': F1})
 
@@ -436,21 +436,26 @@ def t_powder_all_days(DATA):
 # ----------------------------------------------------------------------------------------------------------------------
 def t_noise_class():
     S = load_nz_all()
-    nz_dir = _res('noise_class')
-    res = json.load(open(os.path.join(nz_dir, 'results.json')))
-    # the noise windows
-    ns = pd.read_csv(os.path.join(nz_dir, 'noise_sets.csv')).set_index(['env', 'set'])
+    res = json.load(open(os.path.join(NZ_RESULTS, 'results.json')))
+    cat = lambda ds, f: np.concatenate([f(d) for d in ds])
+    pooled_rows = [('InH, both packages', S[:2]), ('POWDER, all days', S[2:]), ('all ten test sets', S)]
+    per_set = [(nz_label(d), [d]) for d in S]
+    PCW = CLASSES33.index('Pulsed-CW')
+    # the noise observations: those of the noise windows, and the transmitter-silent observations of signal windows
+    ns = pd.read_csv(os.path.join(_res('noise_class'), 'noise_sets.csv')).set_index(['env', 'set'])
     rows = []
     for d in S:
-        q = ns.loc[(d['env'], d['tag'])]; fs = d['fs'][d['noise']]
-        rows.append({'test set': nz_label(d), 'signal observations': int((~d['noise']).sum()), 'noise observations': int(d['noise'].sum()),
+        q = ns.loc[(d['env'], d['tag'])]; fs = d['fs'][d['cut']]
+        rows.append({'test set': nz_label(d), 'signal observations': int((~d['noise']).sum()),
+                     'noise observations: transmitter silent in a signal window': int(d['silent'].sum()),
+                     'noise observations: noise windows': int(d['cut'].sum()),
                      'arrays': int(q.arrays), 'arrays with silent stretches': int(q.arrays_with_silence),
                      'captures with silence': int(q.captures_with_silence), 'captures giving training noise': int(q.train_captures),
                      'captures giving test noise': int(q.test_captures), 'candidate windows': int(q.candidates),
                      'dropped by the power gate': int(q.rejected_by_gate), 'real training windows': int(q.train_windows),
-                     'noise sample rates, MS/s': f'{fs.min() / 1e6:g} to {fs.max() / 1e6:g}'})
+                     'noise-window sample rates, MS/s': f'{fs.min() / 1e6:g} to {fs.max() / 1e6:g}'})
     df = pd.DataFrame(rows)
-    emit('nz_noise_windows', df, 'Noise class: where the real noise windows of each test set come from',
+    emit('nz_noise_windows', df, 'Noise class: the noise observations of each test set, and where its noise windows come from',
          fmt={c: INT for c in df.columns[1:-1]})
     # the six models
     lib = {'inh': 'InH, 3,453 estimates', 'p1016': 'POWDER 10-09, 126 estimates', 'p1023': 'POWDER 10-23, 135 estimates',
@@ -466,7 +471,8 @@ def t_noise_class():
                      'best epoch': v.get('best_epoch'), 'synthetic val, clean': v['val_clean']['acc'], 'synthetic val, AWGN': v['val_awgn']['acc'],
                      **{f'synthetic val, {libname[x]} channels + AWGN': (v[f'val_cmat_{x}']['acc'] if f'val_cmat_{x}' in v else np.nan) for x in NZ_CMAT}})
     df = pd.DataFrame(rows)
-    emit('nz_models', df, 'Noise-class models: 33 classes, 4,000 windows per waveform class and 3,996 noise windows',
+    emit('nz_models', df, 'Noise-class models: 33 classes, 4,000 windows per waveform class and 3,996 noise windows; '
+                          'the 4,944 transmitter-silent observations of the waveform windows are labelled noise',
          pct=[c for c in df.columns if c.startswith('synthetic')], fmt={'best epoch': lambda v: '-' if v is None else str(int(v))})
     # summary per test set, HCRO noise variant included
     H = hcro_noise_record()
@@ -481,74 +487,96 @@ def t_noise_class():
                      **{f'{r}, signal called noise': float(np.mean(d['pred'][r][ge0] == nz)) for r in ROLES}})
     df = pd.DataFrame(rows)
     emit('nz_accuracy_summary', df,
-         'Noise-class models: waveform accuracy at SNR \u2265 0 dB, share of noise windows called noise, and share of signal windows at SNR \u2265 0 dB called noise',
+         'Noise-class models: waveform accuracy at SNR \u2265 0 dB, share of noise observations called noise, and share of signal observations at SNR \u2265 0 dB called noise',
          pct=[c for c in df.columns if c.split(',')[0] in ROLES], fmt={c: INT for c in df.columns if 'observations' in c})
     c = pd.DataFrame({'test set': df['test set'], **{r: df[f'{r}, waveform accuracy'] for r in ROLES},
                       'noise called noise, CMAT + AWGN': df[f'{CM}, noise called noise'],
                       'signal called noise, CMAT + AWGN': df[f'{CM}, signal called noise']})
     emit('nz_accuracy_summary_compact', c, 'Noise-class models: waveform accuracy at SNR \u2265 0 dB, and noise detection under CMAT + AWGN',
          pct=list(c.columns[1:]))
-    # 32 against 33 classes on the same signal observations
+    # noise recall by where the noise observation comes from
     rows = []
-    for d in S:
-        ge0 = d['snr'] >= 0
-        row = {'test set': nz_label(d), 'observations, SINR \u2265 0 dB': int(ge0.sum())}
+    for label, ds in per_set + pooled_rows:
+        cut, sil = cat(ds, lambda d: d['cut']), cat(ds, lambda d: d['silent'])
+        pr = {r: cat(ds, lambda d: d['pred'][r]) for r in ROLES}
+        rows.append({'test set': label, 'noise-window observations': int(cut.sum()),
+                     **{f'{r}, noise windows': float(np.mean(pr[r][cut] == NZ)) for r in ROLES},
+                     'transmitter-silent observations': int(sil.sum()),
+                     **{f'{r}, transmitter silent': float(np.mean(pr[r][sil] == NZ)) for r in ROLES},
+                     **{f'{r}, all noise': float(np.mean(pr[r][cut | sil] == NZ)) for r in ROLES}})
+    df = pd.DataFrame(rows)
+    emit('nz_noise_recall_by_source', df,
+         'Noise-class models: share of noise observations called noise, for the noise windows and for the transmitter-silent observations of signal windows',
+         pct=[c for c in df.columns if c.split(',')[0] in ROLES], fmt={c: INT for c in df.columns if 'observations' in c})
+    # 32 against 33 classes on the same signal observations (the transmitter is on in all of them)
+    rows = []
+    for label, ds in per_set + pooled_rows:
+        y, ge0 = cat(ds, lambda d: d['y']), cat(ds, lambda d: d['snr'] >= 0)
+        row = {'test set': label, 'signal observations, SINR \u2265 0 dB': int(ge0.sum())}
         for r in ROLES:
-            u, v = acc(d['y'], d['pred32'][r], ge0), acc(d['y'], d['pred'][r], ge0)
+            u, v = acc(y, cat(ds, lambda d: d['pred32'][r]), ge0), acc(y, cat(ds, lambda d: d['pred'][r]), ge0)
             row.update({f'{r}, 32 classes': u, f'{r}, 33 classes': v, f'{r}, change, points': 100 * (v - u)})
         rows.append(row)
     df = pd.DataFrame(rows)
     emit('nz_vs_32_classes', df, 'Waveform accuracy at SINR \u2265 0 dB without and with the noise class, same signal observations',
-         pct=[c for c in df.columns if c.endswith('classes')], fmt={c: F1 for c in df.columns if 'points' in c} | {'observations, SINR \u2265 0 dB': INT})
-    # signal observations in which the transmitter is silent (a pulse gap fills the observation): they hold noise and
-    # carry a waveform label, so they are counted separately here
-    cat = lambda ds, f: np.concatenate([f(d) for d in ds])
-    pooled_rows = [('InH, both packages', S[:2]), ('POWDER, all days', S[2:]), ('all ten test sets', S)]
-    PCW = CLASSES33.index('Pulsed-CW')
+         pct=[c for c in df.columns if c.endswith('classes')],
+         fmt={c: F1 for c in df.columns if 'points' in c} | {'signal observations, SINR \u2265 0 dB': INT})
+    # transmitter-silent observations of signal windows (a pulse gap fills the observation): how many, and what the models call them
     rows = []
-    for label, ds in [(nz_label(d), [d]) for d in S] + pooled_rows:
-        sig, sil, ge0 = cat(ds, lambda d: ~d['noise']), cat(ds, lambda d: d['silent']), cat(ds, lambda d: d['snr'] >= 0)
-        row = {'test set': label, 'signal observations': int(sig.sum()), 'transmitter silent': int(sil.sum()),
-               'share silent': sil.sum() / sig.sum(), 'silent at SINR \u2265 0 dB': int((sil & ge0).sum()),
-               'share silent at SINR \u2265 0 dB': (sil & ge0).sum() / ge0.sum()}
+    for label, ds in per_set + pooled_rows:
+        win, sil = cat(ds, lambda d: ~d['cut']), cat(ds, lambda d: d['silent'])
+        ge0 = cat(ds, lambda d: d['snr_window'] >= 0)
+        row = {'test set': label, 'observations of signal windows': int(win.sum()), 'transmitter silent': int(sil.sum()),
+               'share silent': sil.sum() / win.sum(), 'silent, window SINR \u2265 0 dB': int((sil & ge0).sum()),
+               'share silent, window SINR \u2265 0 dB': (sil & ge0).sum() / ge0.sum()}
         for r in (BA, CM):
             row[f'{r}, 32 classes: silent called Pulsed-CW'] = float(np.mean(cat(ds, lambda d: d['pred32'][r])[sil] == PCW))
         for r in ROLES:
             row[f'{r}, 33 classes: silent called noise'] = float(np.mean(cat(ds, lambda d: d['pred'][r])[sil] == NZ))
-        row[f'{CM}, 33 classes: transmitter on, SINR \u2265 0 dB, called noise'] = float(np.mean(cat(ds, lambda d: d['pred'][CM])[ge0 & ~sil] == NZ))
         rows.append(row)
     df = pd.DataFrame(rows)
     emit('nz_transmitter_silent_observations', df,
-         'Signal observations in which the transmitter is silent for the whole observation: how many there are and what the models call them',
+         'Observations of signal windows in which the transmitter is silent throughout: how many there are and what the models call them',
          pct=[c for c in df.columns if c.startswith('share') or 'called' in c],
-         fmt={c: INT for c in ('signal observations', 'transmitter silent', 'silent at SINR \u2265 0 dB')})
-    rows = []
-    for label, ds in [(nz_label(d), [d]) for d in S] + pooled_rows:
-        y, on = cat(ds, lambda d: d['y']), cat(ds, lambda d: (d['snr'] >= 0) & ~d['silent'])
-        row = {'test set': label, 'observations with the transmitter on, SINR \u2265 0 dB': int(on.sum())}
-        for r in ROLES:
-            u, v = acc(y, cat(ds, lambda d: d['pred32'][r]), on), acc(y, cat(ds, lambda d: d['pred'][r]), on)
-            row.update({f'{r}, 32 classes': u, f'{r}, 33 classes': v, f'{r}, change, points': 100 * (v - u)})
-        rows.append(row)
-    df = pd.DataFrame(rows)
-    emit('nz_vs_32_classes_transmitter_on', df,
-         'Waveform accuracy at SINR \u2265 0 dB without and with the noise class, on the observations in which the transmitter is on',
-         pct=[c for c in df.columns if c.endswith('classes')],
-         fmt={c: F1 for c in df.columns if 'points' in c} | {'observations with the transmitter on, SINR \u2265 0 dB': INT})
-    # the low-duty classes: recall on all their observations and on those with the transmitter on (CMAT + AWGN, all ten sets)
-    y, sil, ge0 = cat(S, lambda d: d['y']), cat(S, lambda d: d['silent']), cat(S, lambda d: d['snr'] >= 0)
+         fmt={c: INT for c in ('observations of signal windows', 'transmitter silent', 'silent, window SINR \u2265 0 dB')})
+    # the low-duty classes: recall when every observation carries its window's label, and with the silent ones labelled noise
+    yw, sil, ge0 = cat(S, lambda d: d['y_window']), cat(S, lambda d: d['silent']), cat(S, lambda d: d['snr_window'] >= 0)
     p32, p33 = cat(S, lambda d: d['pred32'][CM]), cat(S, lambda d: d['pred'][CM])
     rows = []
     for i in silent_classes(S)[0]:
-        m = ge0 & (y == i); s_, on = m & sil, m & ~sil
-        rows.append({'waveform': short(CLASSES33[i]), 'observations, SINR \u2265 0 dB': int(m.sum()), 'transmitter silent': s_.sum() / m.sum(),
-                     'recall, 32 classes': np.mean(p32[m] == i), 'recall, 33 classes': np.mean(p33[m] == i),
-                     'transmitter on: recall, 32 classes': np.mean(p32[on] == i), 'transmitter on: recall, 33 classes': np.mean(p33[on] == i),
+        m = ge0 & (yw == i); s_, on = m & sil, m & ~sil
+        rows.append({'waveform': short(CLASSES33[i]), 'observations, window SINR \u2265 0 dB': int(m.sum()), 'transmitter silent': s_.sum() / m.sum(),
+                     'window labels: recall, 32 classes': np.mean(p32[m] == i), 'window labels: recall, 33 classes': np.mean(p33[m] == i),
+                     'observation labels: recall, 32 classes': np.mean(p32[on] == i), 'observation labels: recall, 33 classes': np.mean(p33[on] == i),
                      'silent: called Pulsed-CW, 32 classes': np.mean(p32[s_] == PCW), 'silent: called noise, 33 classes': np.mean(p33[s_] == NZ)})
     df = pd.DataFrame(rows)
     emit('nz_low_duty_classes', df,
-         'Waveforms with at least 1% transmitter-silent observations: CMAT + AWGN recall at SINR \u2265 0 dB on all observations and on those with the transmitter on, all ten test sets',
-         pct=list(df.columns[2:]), fmt={'observations, SINR \u2265 0 dB': INT})
+         'Waveforms with at least 1% transmitter-silent observations: CMAT + AWGN recall at SINR \u2265 0 dB when every observation carries its window\'s label and when the silent ones are labelled noise, all ten test sets',
+         pct=list(df.columns[2:]), fmt={'observations, window SINR \u2265 0 dB': INT})
+    # what labelling per observation changes: the first runs (every observation labelled by its window, in training and
+    # in the scores first reported) against the retrained models
+    rows = []
+    for label, ds, roles in [(l, d, ROLES) for l, d in pooled_rows] + [(l, d, [CM]) for l, d in per_set]:
+        y, yw = cat(ds, lambda d: d['y']), cat(ds, lambda d: d['y_window'])
+        ge0, gw = cat(ds, lambda d: d['snr'] >= 0), cat(ds, lambda d: d['snr_window'] >= 0)
+        cut, sil = cat(ds, lambda d: d['cut']), cat(ds, lambda d: d['silent'])
+        for r in roles:
+            p1, p2 = cat(ds, lambda d: d['pred_v1'][r]), cat(ds, lambda d: d['pred'][r])
+            rows.append({'test sets': label, 'model': r,
+                         'accuracy: first runs, window labels': acc(yw, p1, gw),
+                         'accuracy: first runs, observation labels': acc(y, p1, ge0),
+                         'accuracy: retrained, observation labels': acc(y, p2, ge0),
+                         'retraining, points': 100 * (acc(y, p2, ge0) - acc(y, p1, ge0)),
+                         'silent called noise: first runs': float(np.mean(p1[sil] == NZ)),
+                         'silent called noise: retrained': float(np.mean(p2[sil] == NZ)),
+                         'noise windows called noise: first runs': float(np.mean(p1[cut] == NZ)),
+                         'noise windows called noise: retrained': float(np.mean(p2[cut] == NZ)),
+                         'signal called noise: first runs': float(np.mean(p1[ge0] == NZ)),
+                         'signal called noise: retrained': float(np.mean(p2[ge0] == NZ))})
+    df = pd.DataFrame(rows)
+    emit('nz_observation_labels_effect', df,
+         'Noise-class models before and after labelling per observation: the first runs labelled every observation by its window; accuracy and signal called noise at SINR \u2265 0 dB',
+         pct=[c for c in df.columns[2:] if 'points' not in c], fmt={'retraining, points': F1}, index_cols=2)
     # signal called noise by SINR bin
     edges = np.arange(-25, 25.1, 5.0); rows = []
     groups = [('HCRO', [H], H['nz'])] + [(n, [d for d in S if d['env'] == e], NZ) for e, n in NZ_NAME.items()]
@@ -560,22 +588,26 @@ def t_noise_class():
             a, n = acc_bins(np.full(len(p), nz), p, s, edges)
             rows.append({'test sets': gname, 'model': r, **{f'{lo:g} to {hi:g} dB': v for lo, hi, v in zip(edges[:-1], edges[1:], a)}})
     df = pd.DataFrame(rows)
-    emit('nz_signal_called_noise_by_snr', df, 'Noise-class models: share of signal windows called noise, by SNR bin (at least 200 observations)',
+    emit('nz_signal_called_noise_by_snr', df, 'Noise-class models: share of signal observations called noise, by SNR bin (at least 200 observations)',
          pct=list(df.columns[2:]))
-    # noise windows called noise, by native sample rate
+    # noise observations called noise, by native sample rate
     rows = []
     for e, gname in NZ_NAME.items():
         ds = [d for d in S if d['env'] == e]
-        fs = np.concatenate([d['fs'][d['noise']] for d in ds])
-        pr = {r: np.concatenate([d['pred'][r][d['noise']] for d in ds]) for r in ROLES}
+        fs, sil = cat(ds, lambda d: d['fs'][d['noise']]), cat(ds, lambda d: d['silent'][d['noise']])
+        pr = {r: cat(ds, lambda d: d['pred'][r][d['noise']]) for r in ROLES}
         for f in np.unique(fs):
             m = fs == f
             rows.append({'test sets': gname, 'sample rate, MS/s': f'{f / 1e6:g}', 'noise observations': int(m.sum()),
-                         **{r: float(np.mean(pr[r][m] == NZ)) for r in ROLES}})
-    emit('nz_noise_recall_by_sample_rate', pd.DataFrame(rows),
-         'Noise-class models: share of noise windows called noise, by the native sample rate of the window', pct=ROLES,
-         fmt={'noise observations': INT})
-    # what the 32-class models name a noise window
+                         'of them transmitter silent': int((m & sil).sum()),
+                         **{r: float(np.mean(pr[r][m] == NZ)) for r in ROLES},
+                         f'{CM}, noise windows': float(np.mean(pr[CM][m & ~sil] == NZ)) if (m & ~sil).any() else np.nan,
+                         f'{CM}, transmitter silent': float(np.mean(pr[CM][m & sil] == NZ)) if (m & sil).sum() >= 20 else np.nan})
+    df = pd.DataFrame(rows)
+    emit('nz_noise_recall_by_sample_rate', df,
+         'Noise-class models: share of noise observations called noise, by the native sample rate of the window; a dash marks fewer than 20 observations',
+         pct=list(df.columns[4:]), fmt={'noise observations': INT, 'of them transmitter silent': INT}, index_cols=2)
+    # what the 32-class models name a noise observation
     rows = []
     for e, gname in NZ_NAME.items():
         ds = [d for d in S if d['env'] == e]
@@ -585,7 +617,7 @@ def t_noise_class():
             rows.append({'test sets': gname, 'model': r, 'noise observations': len(p),
                          **{f'{("first", "second", "third")[i]} choice': f'{short(CLASSES32[j])} {100 * share[j]:.0f}%' for i, j in enumerate(top)},
                          'waveforms named for at least 1%': int((share >= 0.01).sum())})
-    emit('nz_32_class_models_on_noise', pd.DataFrame(rows), 'What the 32-class models name a noise window', fmt={'noise observations': INT})
+    emit('nz_32_class_models_on_noise', pd.DataFrame(rows), 'What the 32-class models name a noise observation', fmt={'noise observations': INT})
     # recall per class
     groups = [('InH A', [S[0]]), ('InH B', [S[1]])] + [(n, [d for d in S if d['env'] == e]) for e, n in list(NZ_NAME.items())[1:]]
     out = {'waveform': [short(c) for c in CLASSES33]}
@@ -594,7 +626,7 @@ def t_noise_class():
         for r in ROLES:
             out[f'{gname}: {r}'] = recall_per_class(P['y'], P['pred'][r], 33, min_n=50)
     df = pd.DataFrame(out)
-    emit('nz_recall_by_waveform', df, 'Noise-class models: recall per class at SINR \u2265 0 dB (noise: every noise window); a dash marks fewer than 50 observations',
+    emit('nz_recall_by_waveform', df, 'Noise-class models: recall per class at SINR \u2265 0 dB (noise: every noise observation); a dash marks fewer than 50 observations',
          pct=list(df.columns[1:]))
     # InH
     A, Bp = S[0], S[1]
@@ -623,7 +655,7 @@ def t_noise_class():
                          **{r: acc(d['y'], d['pred'][r], m) for r in ROLES},
                          **{f'{r}, called noise': float(np.mean(d['pred'][r][m] == NZ)) for r in ROLES}})
     df = pd.DataFrame(rows)
-    emit('nz_powder1107_by_tx_gain', df, 'POWDER 2026-11-07, noise-class models: waveform accuracy and share of signal windows called noise per TX gain',
+    emit('nz_powder1107_by_tx_gain', df, 'POWDER 2026-11-07, noise-class models: waveform accuracy and share of signal observations called noise per TX gain',
          pct=list(df.columns[4:]), fmt={'median SINR, dB': F1, 'observations': INT})
     # POWDER all days
     day = {'p1016': '10-16', 'p1023': '10-23', 'p1107': '11-07'}

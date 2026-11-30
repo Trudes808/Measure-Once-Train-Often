@@ -5,3 +5,8 @@ logs/
 results/_*/
 results/*.npz
 __pycache__/
+# the first runs, which labelled every observation by its window: checkpoints, logs, split files and predictions
+v1_window_labels/checkpoints/
+v1_window_labels/logs/
+v1_window_labels/split_pickles/
+v1_window_labels/results/*.npz

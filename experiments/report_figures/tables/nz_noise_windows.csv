@@ -1,11 +1,11 @@
-test set,signal observations,noise observations,arrays,arrays with silent stretches,captures with silence,captures giving training noise,captures giving test noise,candidate windows,dropped by the power gate,real training windows,"noise sample rates, MS/s"
-InH · package A,165336,5166,13778,2379,13,5,8,13634,111,250,0.192 to 40
-InH · package B,77328,3094,1611,233,13,5,8,5457,225,250,1.92 to 30.72
-POWDER 10-16 · Moran TX,63088,1972,3943,913,6,2,4,2751,0,250,1.92 to 40
-POWDER 10-16 · USTAR TX,36640,1144,2290,412,3,1,2,1792,0,250,1.92 to 40
-POWDER 10-23 · Moran → USTAR roof,19072,596,1192,209,11,4,7,1576,0,166,0.384 to 40
-POWDER 10-23 · EBC → Guesthouse,22384,700,1399,303,2,1,1,1082,6,166,3.84 to 30.72
-POWDER 10-23 · Guesthouse → EBC,21472,672,1342,274,2,1,1,1007,0,166,3.84 to 30.72
-POWDER 11-07 · Moran → USTAR roof,151392,4732,9462,1641,88,30,58,12370,0,166,0.384 to 40
-POWDER 11-07 · EBC → Guesthouse,87904,2748,5494,954,51,17,34,7217,31,166,0.192 to 40
-POWDER 11-07 · Guesthouse → EBC,75712,2366,4732,828,44,15,29,6298,10,166,0.192 to 40
+test set,signal observations,noise observations: transmitter silent in a signal window,noise observations: noise windows,arrays,arrays with silent stretches,captures with silence,captures giving training noise,captures giving test noise,candidate windows,dropped by the power gate,real training windows,"noise-window sample rates, MS/s"
+InH · package A,162413,2923,5166,13778,2379,13,5,8,13634,111,250,0.192 to 40
+InH · package B,77223,105,3094,1611,233,13,5,8,5457,225,250,1.92 to 30.72
+POWDER 10-16 · Moran TX,61818,1270,1972,3943,913,6,2,4,2751,0,250,1.92 to 40
+POWDER 10-16 · USTAR TX,35487,1153,1144,2290,412,3,1,2,1792,0,250,1.92 to 40
+POWDER 10-23 · Moran → USTAR roof,18754,318,596,1192,209,11,4,7,1576,0,166,0.384 to 40
+POWDER 10-23 · EBC → Guesthouse,21798,586,700,1399,303,2,1,1,1082,6,166,3.84 to 30.72
+POWDER 10-23 · Guesthouse → EBC,20890,582,672,1342,274,2,1,1,1007,0,166,3.84 to 30.72
+POWDER 11-07 · Moran → USTAR roof,148686,2706,4732,9462,1641,88,30,58,12370,0,166,0.384 to 40
+POWDER 11-07 · EBC → Guesthouse,86318,1586,2748,5494,954,51,17,34,7217,31,166,0.192 to 40
+POWDER 11-07 · Guesthouse → EBC,74303,1409,2366,4732,828,44,15,29,6298,10,166,0.192 to 40

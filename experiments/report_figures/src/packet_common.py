@@ -213,38 +213,54 @@ NZ_CMAT = {'inh': 'nz_inh_cmat', 'p1016': 'nz_ota_cmat', 'p1023': 'nz_p1023_cmat
 NZ_NAME = {'inh': 'InH', 'p1016': 'POWDER 10-16', 'p1023': 'POWDER 10-23', 'p1107': 'POWDER 11-07'}
 NZ_TAG = {'A': 'package A', 'B': 'package B', 'moran': 'Moran TX', 'ustar': 'USTAR TX', **LINK_LABEL}
 _NZ_CACHE = {}
+NZ_RESULTS = os.environ.get('NZ_RESULTS', _res('noise_class'))                       # NZ_RESULTS: another results folder
+NZ_V1 = os.path.join(EXPERIMENTS, 'noise_class', 'v1_window_labels', 'results')      # the first runs, labelled per window
 
 
-def _nz_file(name):
-    if name not in _NZ_CACHE:
-        _NZ_CACHE[name] = dict(_npz(_res('noise_class'), name))
-    return _NZ_CACHE[name]
+def _nz_file(name, folder=None):
+    folder = folder or NZ_RESULTS
+    if (folder, name) not in _NZ_CACHE:
+        _NZ_CACHE[(folder, name)] = dict(_npz(folder, name))
+    return _NZ_CACHE[(folder, name)]
 
 
 def load_nz(env, tag):
-    """A noise-class test set: the 32-class set's signal observations, in the same order, then the noise observations.
+    """A noise-class test set: the observations of the 32-class set's signal windows, in the same order, then those of
+    the noise windows.
 
-    y uses the 33-class indices (noise = 32) and snr is NaN for noise. 'pred' holds the 33-class role models and
-    'pred32' the 32-class role models on the same observations (their saved signal predictions, then what they call
-    the noise windows), so the two families can be compared observation by observation."""
+    Labels are per observation (noise_class/eval_nz.py). A window gives two observations, and one in which the aligned
+    source is zero throughout (a pulse gap) is noise, in training and in the test sets:
+      y           33-class index per observation (noise = 32)     y_window    the class of its window
+      noise       y is noise                                      cut         it comes from a noise window
+      silent      a transmitter-silent observation of a signal window (noise = cut | silent)
+      snr         window SINR of the signal observations; NaN for every noise observation, so `snr >= t` selects signal
+      snr_window  window SINR of every observation of a signal window, the silent ones included
+      active      share of the observation in which the source is nonzero (NaN for the noise windows)
+      host        for noise: the class of the taste the observation was cut from
+    'pred' holds the 33-class role models, 'pred32' the 32-class role models on the same observations (their saved
+    predictions on the signal windows, then what they call the noise windows) and 'pred_v1' the first 33-class runs,
+    which were trained with every observation labelled by its window."""
     meta, key = _nz_file('test_meta.npz'), f'{env}_{tag}'
     runs = {B: 'nz_inh_noaug', BA: 'nz_inh_baseline', CM: NZ_CMAT[env]}
-    d = dict(env=env, tag=tag, classes=CLASSES33, y=meta[f'{key}_label'], snr=meta[f'{key}_sinr_db'],
-             noise=meta[f'{key}_is_noise'], run=meta[f'{key}_run'], link=meta[f'{key}_link'], gain=meta[f'{key}_tx_gain'],
-             capture=meta[f'{key}_capture'], fs=meta[f'{key}_fs'], host=meta[f'{key}_host_class'],
-             n_signal=int(meta[f'{key}_n_signal']),
+    n, cut, yw, sw = int(meta[f'{key}_n_signal']), meta[f'{key}_is_noise'], meta[f'{key}_label_window'], meta[f'{key}_sinr_db']
+    active = np.concatenate([_nz_file('active_fraction.npz', _res('noise_class'))[f'{key}_active'].astype(float),
+                             np.full(len(yw) - n, np.nan)])
+    silent = active == 0
+    y = meta[f'{key}_label']
+    assert np.array_equal(silent, meta[f'{key}_silent']) and np.array_equal(y, np.where(silent, NZ, yw))
+    d = dict(env=env, tag=tag, classes=CLASSES33, y=y, y_window=yw, snr=np.where(silent, np.nan, sw), snr_window=sw,
+             noise=cut | silent, cut=cut, silent=silent, active=active, run=meta[f'{key}_run'], link=meta[f'{key}_link'],
+             gain=meta[f'{key}_tx_gain'], capture=meta[f'{key}_capture'], fs=meta[f'{key}_fs'],
+             host=np.where(silent, np.array(CLASSES33)[yw], meta[f'{key}_host_class']), n_signal=n,
              pred={r: _nz_file(f'preds_{k}.npz')[f'{key}_p'] for r, k in runs.items()},
              p_noise={r: _nz_file(f'preds_{k}.npz')[f'{key}_pn'].astype(float) for r, k in runs.items()},
-             pred_all={k: _nz_file(f'preds_{k}.npz')[f'{key}_p'] for k in ['nz_inh_noaug', 'nz_inh_baseline'] + list(NZ_CMAT.values())})
+             pred_all={k: _nz_file(f'preds_{k}.npz')[f'{key}_p'] for k in ['nz_inh_noaug', 'nz_inh_baseline'] + list(NZ_CMAT.values())},
+             pred_v1={r: _nz_file(f'preds_{k}.npz', NZ_V1)[f'{key}_p'] for r, k in runs.items()})
     old = {'inh': load_inh, 'p1016': load_p1016, 'p1023': load_p1023, 'p1107': load_p1107}[env](tag)
-    n = d['n_signal']
-    assert np.array_equal(old['y'], d['y'][:n]) and np.allclose(old['snr'], d['snr'][:n]) and not d['noise'][:n].any()
+    assert np.array_equal(old['y'], yw[:n]) and np.allclose(old['snr'], sw[:n]) and not cut[:n].any() and not silent[n:].any()
+    assert all(len(v) == len(y) for v in d['pred_v1'].values())
     k32 = {B: 'inh_noaug', BA: 'inh_baseline', CM: NZ_CMAT[env][3:]}
     d['pred32'] = {r: np.concatenate([old['pred'][r], _nz_file(f'preds32_{k32[r]}.npz')[f'{key}_noise_p']]) for r in ROLES}
-    # share of each signal observation in which the aligned source is nonzero (noise_class/active_fraction.py); 0 means
-    # the transmitter is silent for the whole observation. NaN for the noise observations.
-    d['active'] = np.concatenate([_nz_file('active_fraction.npz')[f'{key}_active'].astype(float), np.full(len(d['y']) - n, np.nan)])
-    d['silent'] = d['active'] == 0
     return d
 
 

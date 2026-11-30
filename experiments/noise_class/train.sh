@@ -3,6 +3,10 @@
 # (data/SYNTH33, built by make_noise_sets.py). Each run mirrors the 32-class model named after the nz_ prefix, with the
 # same hyperparameters, AWGN range (0-30 dB) and channel mapping; only the class list changes. The noise class never
 # goes through the channel (--chan_aug_skip noise): receiver noise is added after the channel.
+# Labels are per observation (--silent_label noise): a 1024-sample window gives two 544-sample observations, and one
+# whose clean samples are all zero (a pulse gap of a low-duty waveform) is labelled noise. Its window still goes through
+# the channel and gets its AWGN, so the model sees what a receiver sees between pulses. The first runs labelled such
+# observations with their window's waveform; they are kept in v1_window_labels/.
 #   nz_inh_noaug      Baseline: no AWGN, no channels                                  (mirrors inh_noaug)
 #   nz_inh_baseline   Baseline + AWGN                                                 (mirrors inh_baseline)
 #   nz_inh_cmat       CMAT + AWGN, InH channels                                       (mirrors inh_cmat)
@@ -30,7 +34,7 @@ AWGN="--use_sota --sota_type=awgn --awgn_snr_min=0 --awgn_snr_max=30"
 run() {  # run <tag> <channel dir> <noise args> [extra args...]
   $PY -u TPrime_transformer_train.py --wchannel=None --use-gpu --Layers=6 --Epochs=$EPOCHS --Learning_rate=0.0002 \
     --Batch_size=122 --Slice_length=64 --Sequence_length=16 --Positional_encoder=True $3 \
-    --raw_path=$RAW --dataset_ratio=1.0 --channel_path=$2 --chan_aug_skip noise \
+    --raw_path=$RAW --dataset_ratio=1.0 --channel_path=$2 --chan_aug_skip noise --silent_label noise \
     --patience=$PATIENCE --min_delta=$MIN_DELTA --loader_workers=$WORKERS \
     --protocols $CLASSES --postfix=$1 --cp_path=$EXP/checkpoints/$1 ${@:4} > $EXP/logs/$1.log 2>&1
 }

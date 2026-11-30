@@ -3,15 +3,23 @@
 Each test set is the 32-class experiment's signal windows, unchanged and in the same order, followed by that set's
 noise windows (make_noise_sets.py). So the first n_signal observations of a set line up one-to-one with the saved
 predictions of the 32-class models. Noise windows carry label 32 and SINR NaN.
+
+Labels are per observation. A window gives two 544-sample observations, and in a low-duty waveform one of them can lie
+in a pulse gap. An observation of a signal window in which the aligned source is zero throughout (active_fraction.py)
+is labelled noise, as in training (train.sh, --silent_label noise). It keeps its window's SINR in the metadata, but it
+counts as noise in every metric: 'signal' below means an observation with the transmitter on.
   val_clean / val_awgn        synthetic validation split of data/SYNTH33 (noise class included), clean and AWGN 0-30 dB
   val_cmat_<env>              the same through an environment's measured channels (noise never goes through a channel)
-  <env>_<set>                 over-the-air windows: signal accuracy (all and SINR >= 0 dB), noise recall, the share of
-                              signal windows called noise, and the 33 x 33 confusion matrix at SINR >= 0 dB plus noise
+  <env>_<set>                 over-the-air windows: signal accuracy (all and SINR >= 0 dB), noise recall (all noise
+                              observations, the noise windows, the transmitter-silent observations), the share of
+                              signal observations called noise, and the 33 x 33 confusion matrix at SINR >= 0 dB plus noise
 Every model is run on every set, so each environment's own CMAT model (CMAT_OF) can be compared with the others.
 Accuracy counts every transformer observation (2 per window), as in the earlier evaluations.
 Outputs in results/:
   preds_<model>.npz    <env>_<set>_p (argmax per observation) and <env>_<set>_pn (probability of the noise class, float16)
-  test_meta.npz        per observation: label, sinr_db, fs, capture, run, link, tx_gain, is_noise, host_class; n_signal
+  test_meta.npz        per observation: label (noise for a transmitter-silent observation), label_window (its window's
+                       class), silent, sinr_db, fs, capture, run, link, tx_gain, is_noise (cut from a noise window),
+                       host_class; n_signal (observations of signal windows, silent ones included)
   preds32_<model>.npz  the 32-class counterparts on the noise windows only: <env>_<set>_noise_p (what a model without
                        a noise class calls noise)
   results.json         the metrics above per model and set
@@ -43,7 +51,7 @@ def make_val_ds(chans, channel_aug, awgn=True):
         slice_len=SLICE, slice_overlap_ratio=et.OVERLAP_RATIO, raw_data_ratio=1.0, override_gen_map=False,
         apply_wchannel=None, transform=chan2sequence, channel_path=chans, use_channel_aug=channel_aug,
         use_sota=awgn, sota_type='awgn', use_cfo=False, max_cfo=2000, apply_noise=awgn, awgn_snr_range=(0.0, 30.0),
-        chan_mapping='physical', chan_aug_skip=(NOISE,))
+        chan_mapping='physical', chan_aug_skip=(NOISE,), silent_label=NOISE)   # labels come from the training run's split
 
 
 def load_model(path, nc, dev):
@@ -93,12 +101,17 @@ def load_set(env, st):
     return np.concatenate([z['x'], nz['x']]), meta, ns
 
 
-def real_metrics(y, p, sinr, noise):
+def real_metrics(y, p, sinr, cut, silent):
+    """cut: observations of the noise windows; silent: transmitter-silent observations of signal windows. Both are noise."""
+    noise = cut | silent
+    assert np.array_equal(noise, y == NZ)
     sig, ge0 = ~noise, np.nan_to_num(sinr, nan=-999.0) >= 0
-    R = {'n_signal': int(sig.sum()), 'n_noise': int(noise.sum()),
+    share = lambda m: float((p[m] == NZ).mean()) if m.any() else None
+    R = {'n_signal': int(sig.sum()), 'n_noise': int(noise.sum()), 'n_noise_windows': int(cut.sum()),
+         'n_silent': int(silent.sum()),
          'acc_signal': float((y == p)[sig].mean()), 'acc_signal_sinr_ge_0dB': float((y == p)[sig & ge0].mean()),
          'n_signal_sinr_ge_0dB': int((sig & ge0).sum()),
-         'noise_recall': float((p[noise] == NZ).mean()) if noise.any() else None,
+         'noise_recall': share(noise), 'noise_recall_noise_windows': share(cut), 'noise_recall_silent': share(silent),
          'signal_called_noise': float((p[sig] == NZ).mean()),
          'signal_called_noise_sinr_ge_0dB': float((p[sig & ge0] == NZ).mean()),
          'signal_called_noise_sinr_lt_0dB': float((p[sig & ~ge0] == NZ).mean()) if (sig & ~ge0).any() else None}
@@ -117,6 +130,7 @@ if __name__ == '__main__':
     os.makedirs(a.out, exist_ok=True)
     dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
+    AF = np.load(os.path.join(EXP, 'results', 'active_fraction.npz'))   # active_fraction.py: model-independent
     val_sets = {'val_clean': make_val_ds(CHANNELS['inh'] + '/all', False, awgn=False),
                 'val_awgn': make_val_ds(CHANNELS['inh'] + '/all', False),
                 **{f'val_cmat_{e}': make_val_ds(c + '/all', True) for e, c in CHANNELS.items()}}
@@ -128,6 +142,10 @@ if __name__ == '__main__':
     xr, _ = real_obs(sio.loadmat(info['path'])['waveform'][:, 0][None], ref)
     assert np.allclose(xr[ref.generate_windows(1024).index(info['sample_ix'])], x_ds, atol=1e-5)
     print('preprocessing self-check passed', flush=True)
+    lab = np.array(list(ref.ds_info['ds_indexes']['test']['labels'].values()))
+    src = np.array([v['src_label'] for v in ref.ds_info['ds_indexes']['test']['data'].values()])
+    print(f'validation split: {len(lab)} observations, {int(((lab == NZ) & (src != NZ)).sum())} transmitter-silent ones '
+          f'labelled noise, {int((src == NZ).sum())} from the noise class', flush=True)
 
     models = {m: load_model(os.path.join(EXP, 'checkpoints', m), NC, dev) for m in a.models}
     legacy = {} if a.skip_legacy else {m: load_model(os.path.join(ROOT, e, 'checkpoints', m), 32, dev)[0]
@@ -153,18 +171,27 @@ if __name__ == '__main__':
         x, meta, ns = load_set(env, st)
         X, nrep = real_obs(x, ref)
         meta = {k: np.repeat(v, nrep) for k, v in meta.items()}
-        y, sinr, noise = meta['label'], meta['sinr_db'], meta['is_noise']
+        # per-observation labels: an observation of a signal window with the transmitter silent throughout is noise
+        active = AF[f'{key}_active']
+        assert len(active) == ns * nrep and nrep == 2
+        noise = meta['is_noise']
+        silent = np.concatenate([active == 0, np.zeros(len(noise) - ns * nrep, bool)])
+        meta['label_window'], meta['silent'] = meta['label'], silent
+        meta['label'] = np.where(silent, NZ, meta['label'])
+        y, sinr = meta['label'], meta['sinr_db']
         meta_all.update({f'{key}_{k}': v for k, v in meta.items()})
         meta_all[f'{key}_n_signal'] = ns * nrep
-        print(f'{key}: {ns * nrep} signal + {int(noise.sum())} noise observations', flush=True)
+        print(f'{key}: {ns * nrep - int(silent.sum())} signal observations, {int(silent.sum())} transmitter-silent ones and '
+              f'{int(noise.sum())} from noise windows', flush=True)
         for m, (model, _) in models.items():
             prob = predict_proba(model, X, dev)
             p = prob.argmax(1)
             preds[m][f'{key}_p'], preds[m][f'{key}_pn'] = p, prob[:, NZ].astype(np.float16)
-            R = results[m][key] = real_metrics(y, p, sinr, noise)
+            R = results[m][key] = real_metrics(y, p, sinr, noise, silent)
             print(f'  [{m}] signal {R["acc_signal"]:.4f} | SINR>=0 dB {R["acc_signal_sinr_ge_0dB"]:.4f} | noise recall '
-                  f'{R["noise_recall"]:.4f} | signal called noise at SINR>=0 dB {R["signal_called_noise_sinr_ge_0dB"]:.4f}',
-                  flush=True)
+                  f'{R["noise_recall"]:.4f} (noise windows {R["noise_recall_noise_windows"]:.4f}, silent '
+                  f'{R["noise_recall_silent"]:.4f}) | signal called noise at SINR>=0 dB '
+                  f'{R["signal_called_noise_sinr_ge_0dB"]:.4f}', flush=True)
         for m, model in legacy.items():
             p = predict_proba(model, X[noise], dev).argmax(1)
             preds32[m][f'{key}_noise_p'] = p

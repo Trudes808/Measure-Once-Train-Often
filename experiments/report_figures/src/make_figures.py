@@ -43,6 +43,12 @@ INH_SCENARIO_1LINE = {k: v.replace('\n', ' ') for k, v in INH_SCENARIO.items()}
 FAMILY = [('protocols', 0, 12), ('modulations', 12, 21), ('analog', 21, 24), ('radar', 24, 32)]   # CLASSES32 blocks
 
 
+def points(diff):
+    """A difference of two shares as signed points with one decimal; a difference that rounds to zero has no sign."""
+    v = round(100 * float(diff), 1)
+    return '0.0' if v == 0 else f'{v:+.1f}'.replace('-', '−')
+
+
 def row_label(d):
     return ROW_LABEL[(d['env'] if d['env'] != 'POWDER' else d['campaign'], d['name'])]
 
@@ -836,7 +842,7 @@ def pool(recs, mask=None):
                 pred={r: cat(lambda d: d['pred'][r]) for r in ROLES})
 
 
-signal_or_noise = lambda d: (d['snr'] >= 0) | d['noise']    # SINR >= 0 dB, plus every noise window (noise has no SINR)
+signal_or_noise = lambda d: (d['snr'] >= 0) | d['noise']    # SINR >= 0 dB, plus every noise observation (noise has no SINR)
 
 
 def role_rows(ax, df, rule_col):
@@ -910,7 +916,7 @@ def fig_all_days_by_set(recs, group, pre, six=None):
 
 
 def fig_recall_rows(P, classes, group, name, xlabel):
-    """Recall per class at SINR >= 0 dB (noise windows all kept), one row per class, a marker per role model."""
+    """Recall per class at SINR >= 0 dB (noise observations all kept), one row per class, a marker per role model."""
     k = len(classes); m = signal_or_noise(P)
     rec = {r: recall_per_class(P['y'], P['pred'][r], k, m, min_n=50) for r in ROLES}
     df = pd.DataFrame(dict(row=[short(c) for c in classes], waveform=classes,
@@ -1016,18 +1022,23 @@ def fig_nz_cross(S):
     H = hcro_noise_record()
     sets = [dict(row='HCRO · noise-class variant', environment='HCRO', d=H, nz=H['nz'])] + \
            [dict(row=nz_label(d), environment=NZ_NAME[d['env']], d=d, nz=NZ) for d in S]
-    # waveform accuracy and noise detection per test set
+    # waveform accuracy and noise detection per test set. Noise observations come from the noise windows and, in the
+    # 32-class family, from the transmitter-silent observations of signal windows (labels are per observation)
     rows = []
     for s in sets:
         d, nz = s['d'], s['nz']
         ge0, sig = d['snr'] >= 0, ~d['noise']
+        cut, sil = d.get('cut', d['noise']), d.get('silent', np.zeros(len(d['y']), bool))
         for r in ROLES:
             p = d['pred'][r]
             rows.append(dict(row=s['row'], environment=s['environment'], model=r, accuracy_snr_ge_0=acc(d['y'], p, ge0),
                              noise_called_noise=float(np.mean(p[d['noise']] == nz)),
                              signal_called_noise_snr_ge_0=float(np.mean(p[ge0] == nz)),
                              signal_called_noise_all=float(np.mean(p[sig] == nz)),
-                             signal_observations_snr_ge_0=int(ge0.sum()), noise_observations=int(d['noise'].sum())))
+                             signal_observations_snr_ge_0=int(ge0.sum()), noise_observations=int(d['noise'].sum()),
+                             noise_window_observations=int(cut.sum()), noise_windows_called_noise=float(np.mean(p[cut] == nz)),
+                             silent_observations=int(sil.sum()),
+                             silent_called_noise=float(np.mean(p[sil] == nz)) if sil.any() else np.nan))
     long = pd.DataFrame(rows)
     wide = lambda col: long.pivot(index='row', columns='model', values=col).loc[[s['row'] for s in sets], ROLES] \
         .reset_index().assign(environment=[s['environment'] for s in sets])
@@ -1037,8 +1048,8 @@ def fig_nz_cross(S):
     ax.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), ncol=3, columnspacing=1.6, handletextpad=0.4)
     save(fig, g, 'nz_accuracy_by_test_set', long)
     fig, axes = plt.subplots(1, 2, figsize=(W2, 0.215 * len(df) + 0.75), sharey=True)
-    for ax, col, xl in ((axes[0], 'noise_called_noise', 'noise windows called noise'),
-                        (axes[1], 'signal_called_noise_snr_ge_0', 'signal windows at SNR ≥ 0 dB called noise')):
+    for ax, col, xl in ((axes[0], 'noise_called_noise', 'noise observations called noise'),
+                        (axes[1], 'signal_called_noise_snr_ge_0', 'signal observations at SNR ≥ 0 dB called noise')):
         role_rows(ax, wide(col), 'environment'); ax.set_xlabel(xl)
     hi = long.signal_called_noise_snr_ge_0.max()
     axes[1].set_xlim(0, max(0.1, np.ceil(hi / 0.05) * 0.05))
@@ -1048,6 +1059,7 @@ def fig_nz_cross(S):
     save(fig, g, 'nz_noise_detection_by_test_set', long)
 
     # does the extra class cost waveform accuracy? 32-class against 33-class models on the same signal observations
+    # (the transmitter is on in all of them: a silent observation is noise, which a 32-class model cannot answer)
     rows = []
     fig, axes = plt.subplots(1, 3, figsize=(W2, 0.215 * len(S) + 0.95), sharey=True)
     yy = np.arange(len(S))
@@ -1059,7 +1071,7 @@ def fig_nz_cross(S):
         ax.plot(a32, yy, ls='none', marker='o', color=c, mfc=SURFACE, mec=c, mew=1.1, zorder=3)
         ax.plot(a33, yy, ls='none', marker='o', color=c, mfc=c, mec=c, mew=1.1, ms=3.4, zorder=4)
         for y, u, v in zip(yy, a32, a33):
-            ax.text(1.02, y, f'{100 * (v - u):+.1f}'.replace('-', '−'), transform=ax.get_yaxis_transform(), fontsize=6.3,
+            ax.text(1.02, y, points(v - u), transform=ax.get_yaxis_transform(), fontsize=6.3,
                     color=INK2, va='center', ha='left')
         ax.set_title(r); ax.set(xlim=(0, 1.0), ylim=(len(S) - 0.4, -0.6), xlabel='accuracy at SINR ≥ 0 dB')
         ax.xaxis.set_major_formatter(PCT); ax.grid(axis='y', visible=False); ax.tick_params(axis='y', length=0)
@@ -1087,7 +1099,7 @@ def fig_nz_cross(S):
             rows += [dict(panel=t, model=r, snr_bin_db=f'{lo:g} to {hi:g}', share_called_noise=v, observations=k)
                      for lo, hi, v, k in zip(EDGES[:-1], EDGES[1:], a, n)]
         ax.set_title(t); snr_axis(ax, xl, sparse=True)
-    axes[0].set_ylabel('signal windows called noise'); top_legend(fig, ROLES)
+    axes[0].set_ylabel('signal observations called noise'); top_legend(fig, ROLES)
     fig.subplots_adjust(wspace=0.08)
     save(fig, g, 'nz_signal_called_noise_vs_snr', pd.DataFrame(rows))
 
@@ -1118,28 +1130,30 @@ def fig_nz_cross(S):
     ax.tick_params(length=0); ax.xaxis.tick_top()
     for gi, (gname, _) in enumerate(groups):
         ax.text(3 * gi + 1, -1.75, gname, ha='center', va='bottom', fontsize=7.5, fontweight='semibold')
-    ax.text(-0.62, -1.75, '% of noise windows', ha='right', va='bottom', fontsize=6.5, color=INK2)
+    ax.text(-0.62, -1.75, '% of noise observations', ha='right', va='bottom', fontsize=6.5, color=INK2)
     save(fig, g, 'nz_what_32_class_models_call_noise', pd.DataFrame(rows))
     fig_silent_observations(S, g)
     fig_noise_spectra()
 
 
 def silent_classes(S, min_share=0.01):
-    """Waveforms with transmitter-silent observations at SINR >= 0 dB (at least min_share of theirs), most silent first."""
-    y = np.concatenate([d['y'] for d in S]); ge0 = np.concatenate([d['snr'] >= 0 for d in S])
+    """Waveforms whose windows at SINR >= 0 dB give transmitter-silent observations (at least min_share of their
+    observations), most silent first. Returns the class indices and the share per class."""
+    yw = np.concatenate([d['y_window'] for d in S]); ge0 = np.concatenate([d['snr_window'] >= 0 for d in S])
     sil = np.concatenate([d['silent'] for d in S])
-    share = np.array([sil[ge0 & (y == i)].mean() if (ge0 & (y == i)).any() else 0.0 for i in range(32)])
+    share = np.array([sil[ge0 & (yw == i)].mean() if (ge0 & (yw == i)).any() else 0.0 for i in range(32)])
     keep = np.flatnonzero(share >= min_share)
     return keep[np.argsort(-share[keep])], share
 
 
 def fig_silent_observations(S, g):
-    """Signal observations in which the transmitter is silent: what the models call them, and what they do to recall.
+    """Transmitter-silent observations of signal windows: what the models call them, and why they are labelled noise.
 
-    A window gives two observations of 544 samples. In a low-duty radar taste one of them can lie in a pulse gap, so
-    it holds noise and carries a waveform label."""
+    A window gives two observations of 544 samples. In a low-duty waveform one of them can lie in a pulse gap, so it
+    holds noise. Left: what the 32-class and the 33-class models call these observations. Right: recall of the low-duty
+    classes when every observation carries its window's label, and when the silent ones are labelled noise."""
     cat = lambda f: np.concatenate([f(d) for d in S])
-    y, sil, ge0 = cat(lambda d: d['y']), cat(lambda d: d['silent']), cat(lambda d: d['snr'] >= 0)
+    yw, sil, ge0 = cat(lambda d: d['y_window']), cat(lambda d: d['silent']), cat(lambda d: d['snr_window'] >= 0)
     p33 = {r: cat(lambda d: d['pred'][r]) for r in ROLES}; p32 = {r: cat(lambda d: d['pred32'][r]) for r in ROLES}
     # left: what a transmitter-silent observation is called
     cols = [(k, r) for k in (32, 33) for r in ROLES]
@@ -1151,7 +1165,7 @@ def fig_silent_observations(S, g):
     T = np.vstack([M[keep], 1 - M[keep].sum(0)])
     cls, share = silent_classes(S)
     fig = plt.figure(figsize=(W2, 0.2 * max(len(T), 2 * len(cls)) + 1.15))
-    ax, bx = fig.add_axes([0.12, 0.14, 0.44, 0.66]), fig.add_axes([0.735, 0.14, 0.225, 0.66])
+    ax, bx = fig.add_axes([0.12, 0.14, 0.4, 0.66]), fig.add_axes([0.765, 0.14, 0.195, 0.66])
     ax.imshow(T, cmap=SEQ_BLUE, vmin=0, vmax=1, aspect='auto', interpolation='nearest'); ax.grid(False)
     for s in ax.spines.values():
         s.set_visible(False)
@@ -1165,25 +1179,26 @@ def fig_silent_observations(S, g):
     for j, t in ((1, '32 classes'), (4, '33 classes, with noise')):
         ax.text(j, -1.75, t, ha='center', va='bottom', fontsize=7.5, fontweight='semibold')
     ax.set_xlabel(f'% of the {int(sil.sum()):,} transmitter-silent observations')
-    # right: recall of the pulsed classes, on all their observations and on the ones with the transmitter on
+    # right: recall of the low-duty classes under the two ways of labelling their observations
     c = STYLE[CM]['color']; yy, labels = [], []
     for k, i in enumerate(cls):
-        m = ge0 & (y == i)
-        for j, (mm, lab) in enumerate(((m, f'{short(CLASSES33[i])}, all'), (m & ~sil, 'transmitter on'))):
+        m = ge0 & (yw == i)
+        for j, (mm, lab, how) in enumerate(((m, f'{short(CLASSES33[i])}, window labels', 'window labels'),
+                                            (m & ~sil, 'observation labels', 'observation labels'))):
             u, v = float(np.mean(p32[CM][mm] == i)), float(np.mean(p33[CM][mm] == i))
             pos = 2.4 * k + j; yy.append(pos); labels.append(lab)
             bx.hlines(pos, min(u, v), max(u, v), color=GRID, lw=1.4, zorder=1)
             bx.plot(u, pos, ls='none', marker='o', color=c, mfc=SURFACE, mec=c, mew=1.1, zorder=3)
             bx.plot(v, pos, ls='none', marker='o', color=c, mfc=c, mec=c, mew=1.1, ms=3.4, zorder=4)
-            bx.text(1.02, pos, f'{100 * (v - u):+.1f}'.replace('-', '−'), transform=bx.get_yaxis_transform(), fontsize=6.3, color=INK2,
+            bx.text(1.02, pos, points(v - u), transform=bx.get_yaxis_transform(), fontsize=6.3, color=INK2,
                     va='center', ha='left')
-            rows.append(dict(panel='recall', classes=33, model=CM, called=CLASSES33[i], observations='all' if j == 0 else 'transmitter on',
+            rows.append(dict(panel='recall', classes=33, model=CM, called=CLASSES33[i], labels=how,
                              n=int(mm.sum()), recall_32_classes=u, recall_33_classes=v, silent_share=float(share[i])))
     bx.set_yticks(yy, labels, fontsize=6.5); bx.grid(axis='y', visible=False); bx.tick_params(axis='y', length=0)
     bx.set(xlim=(0.5, 1.0), ylim=(max(yy) + 0.7, -0.9), xlabel='CMAT + AWGN recall at SINR ≥ 0 dB'); bx.xaxis.set_major_formatter(PCT)
     bx.legend(handles=[Line2D([], [], ls='none', marker='o', color=c, mfc=SURFACE, mec=c, mew=1.1, label='32 classes'),
                        Line2D([], [], ls='none', marker='o', color=c, mfc=c, ms=3.4, label='33 classes, with noise')],
-              loc='lower center', bbox_to_anchor=(0.3, 1.0), ncol=2, columnspacing=1.6, handletextpad=0.3)
+              loc='lower center', bbox_to_anchor=(0.2, 1.0), ncol=2, columnspacing=1.6, handletextpad=0.3)
     save(fig, g, 'nz_transmitter_silent_observations', pd.DataFrame(rows))
 
 
@@ -1259,10 +1274,10 @@ def fig_nz_inh(S):
     axes[0].set_ylabel('waveform accuracy'); axes[0].legend(loc='lower right')
     fig.subplots_adjust(wspace=0.08)
     save(fig, g, 'nz_inh_accuracy_vs_sinr', pd.DataFrame(rows))
-    # confusion matrices, packages A and B pooled: SINR >= 0 dB plus every noise window
+    # confusion matrices, packages A and B pooled: SINR >= 0 dB plus every noise observation
     P = pool([A, Bp], signal_or_noise)
     confusion_set(g, 'nz_inh_confusion', P['y'], P['pred'], CLASSES33, note=NOISE_NOTE(P))
-    # per run: waveform accuracy over the signal windows, and noise recall in the runs that give test noise
+    # per run: waveform accuracy over the signal observations, and noise recall over the run's noise observations
     runs = list(INH_SCENARIO); rows = []
     per_run = {t: {r: [acc(d['y'], d['pred'][r], (d['run'] == q) & ~d['noise']) for q in runs] for r in ROLES}
                for d, t in ((A, 'Package A'), (Bp, 'Package B'))}
@@ -1281,7 +1296,7 @@ def fig_nz_inh(S):
                    columnspacing=1.4, handletextpad=0.2)
     fig.subplots_adjust(hspace=0.3)
     save(fig, g, 'nz_inh_accuracy_per_run', pd.DataFrame(rows))
-    # package A against package B, recall per class under CMAT + AWGN (noise: every noise window)
+    # package A against package B, recall per class under CMAT + AWGN (noise: every noise observation)
     ra = recall_per_class(A['y'], A['pred'][CM], 33, signal_or_noise(A), min_n=50)
     rb = recall_per_class(Bp['y'], Bp['pred'][CM], 33, signal_or_noise(Bp), min_n=50)
     keep = np.flatnonzero(~np.isnan(ra) & ~np.isnan(rb))
@@ -1299,7 +1314,7 @@ def fig_nz_inh(S):
     save(fig, g, 'nz_inh_recall_package_a_vs_b',
          pd.DataFrame([dict(waveform=CLASSES33[i], recall_package_a=ra[i], recall_package_b=rb[i], drop=ra[i] - rb[i]) for i in keep]))
     # synthetic validation against the real captures
-    res = json.load(open(os.path.join(_res('noise_class'), 'results.json')))
+    res = json.load(open(os.path.join(NZ_RESULTS, 'results.json')))
     key = {B: 'nz_inh_noaug', BA: 'nz_inh_baseline', CM: 'nz_inh_cmat'}
     cats = ['clean', '+ AWGN', '+ channels\n+ AWGN', 'package\nA', 'package\nB']
     vals = {r: [res[key[r]]['val_clean']['acc'], res[key[r]]['val_awgn']['acc'], res[key[r]]['val_cmat_inh']['acc'],
@@ -1328,7 +1343,7 @@ def fig_nz_powder(S):
             top_legend(fig, ROLES)
         fig.subplots_adjust(wspace=0.08)
         save(fig, g, name, pd.DataFrame(rows))
-    # 2026-11-07 by TX gain: waveform accuracy over the signal windows
+    # 2026-11-07 by TX gain: waveform accuracy over the signal observations
     T = get('p1107'); rows = []
     fig, axes = plt.subplots(1, 3, figsize=(W2, 2.5), sharey=True, gridspec_kw=dict(width_ratios=[8, 5, 4]))
     for ax, (t, d) in zip(axes, T.items()):

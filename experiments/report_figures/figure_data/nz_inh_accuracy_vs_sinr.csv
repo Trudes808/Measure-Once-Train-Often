@@ -1,43 +1,43 @@
 panel,model,snr_bin_db,accuracy,observations
-"Package A, training payloads",Baseline,-10 to -5,0.0045632333767926985,3068
-"Package A, training payloads",Baseline,-5 to 0,0.12333713416951729,10524
-"Package A, training payloads",Baseline,0 to 5,0.4235259433962264,16960
-"Package A, training payloads",Baseline,5 to 10,0.4860549195145046,23234
-"Package A, training payloads",Baseline,10 to 15,0.5888888888888889,22050
-"Package A, training payloads",Baseline,15 to 20,0.5992754053572489,33674
-"Package A, training payloads",Baseline,20 to 25,0.6366993030202456,24104
-"Package A, training payloads",Baseline + AWGN,-10 to -5,0.15319426336375488,3068
-"Package A, training payloads",Baseline + AWGN,-5 to 0,0.38683010262257694,10524
-"Package A, training payloads",Baseline + AWGN,0 to 5,0.5914504716981132,16960
-"Package A, training payloads",Baseline + AWGN,5 to 10,0.5651631230093828,23234
-"Package A, training payloads",Baseline + AWGN,10 to 15,0.6524263038548753,22050
-"Package A, training payloads",Baseline + AWGN,15 to 20,0.6521351784759756,33674
-"Package A, training payloads",Baseline + AWGN,20 to 25,0.6902588781944905,24104
-"Package A, training payloads",CMAT + AWGN,-10 to -5,0.30964797913950454,3068
-"Package A, training payloads",CMAT + AWGN,-5 to 0,0.5598631698973774,10524
-"Package A, training payloads",CMAT + AWGN,0 to 5,0.8722287735849057,16960
-"Package A, training payloads",CMAT + AWGN,5 to 10,0.9131875699406042,23234
-"Package A, training payloads",CMAT + AWGN,10 to 15,0.9350113378684807,22050
-"Package A, training payloads",CMAT + AWGN,15 to 20,0.9597909366276652,33674
-"Package A, training payloads",CMAT + AWGN,20 to 25,0.971042150680385,24104
-"Package B, independent payloads",Baseline,-10 to -5,,62
-"Package B, independent payloads",Baseline,-5 to 0,0.10722795869737888,2518
-"Package B, independent payloads",Baseline,0 to 5,0.41533111581493803,6614
-"Package B, independent payloads",Baseline,5 to 10,0.48613756613756615,9450
-"Package B, independent payloads",Baseline,10 to 15,0.5531551596139569,13470
-"Package B, independent payloads",Baseline,15 to 20,0.6332448824867324,15828
-"Package B, independent payloads",Baseline,20 to 25,0.6031349007837252,11994
-"Package B, independent payloads",Baseline + AWGN,-10 to -5,,62
-"Package B, independent payloads",Baseline + AWGN,-5 to 0,0.2891183478951549,2518
-"Package B, independent payloads",Baseline + AWGN,0 to 5,0.5254006652555187,6614
-"Package B, independent payloads",Baseline + AWGN,5 to 10,0.49714285714285716,9450
-"Package B, independent payloads",Baseline + AWGN,10 to 15,0.5602821083890126,13470
-"Package B, independent payloads",Baseline + AWGN,15 to 20,0.6579479403588577,15828
-"Package B, independent payloads",Baseline + AWGN,20 to 25,0.6145572786393196,11994
-"Package B, independent payloads",CMAT + AWGN,-10 to -5,,62
-"Package B, independent payloads",CMAT + AWGN,-5 to 0,0.4404289118347895,2518
-"Package B, independent payloads",CMAT + AWGN,0 to 5,0.7286059872996674,6614
-"Package B, independent payloads",CMAT + AWGN,5 to 10,0.8033862433862434,9450
-"Package B, independent payloads",CMAT + AWGN,10 to 15,0.8100965107646622,13470
-"Package B, independent payloads",CMAT + AWGN,15 to 20,0.8788223401566844,15828
-"Package B, independent payloads",CMAT + AWGN,20 to 25,0.8475070868767717,11994
+"Package A, training payloads",Baseline,-10 to -5,0.007942238267148015,2770
+"Package A, training payloads",Baseline,-5 to 0,0.11271219897354916,10132
+"Package A, training payloads",Baseline,0 to 5,0.42435002407318245,16616
+"Package A, training payloads",Baseline,5 to 10,0.47896055929296927,22743
+"Package A, training payloads",Baseline,10 to 15,0.5922790697674418,21500
+"Package A, training payloads",Baseline,15 to 20,0.5901068555648937,33316
+"Package A, training payloads",Baseline,20 to 25,0.6383389261744966,23840
+"Package A, training payloads",Baseline + AWGN,-10 to -5,0.15379061371841155,2770
+"Package A, training payloads",Baseline + AWGN,-5 to 0,0.39399921042242403,10132
+"Package A, training payloads",Baseline + AWGN,0 to 5,0.5997833413577275,16616
+"Package A, training payloads",Baseline + AWGN,5 to 10,0.5590731213999912,22743
+"Package A, training payloads",Baseline + AWGN,10 to 15,0.6666976744186046,21500
+"Package A, training payloads",Baseline + AWGN,15 to 20,0.6535898667307,33316
+"Package A, training payloads",Baseline + AWGN,20 to 25,0.6935822147651006,23840
+"Package A, training payloads",CMAT + AWGN,-10 to -5,0.2794223826714801,2770
+"Package A, training payloads",CMAT + AWGN,-5 to 0,0.5781681800236873,10132
+"Package A, training payloads",CMAT + AWGN,0 to 5,0.8818608570052962,16616
+"Package A, training payloads",CMAT + AWGN,5 to 10,0.9278459306160137,22743
+"Package A, training payloads",CMAT + AWGN,10 to 15,0.9553953488372093,21500
+"Package A, training payloads",CMAT + AWGN,15 to 20,0.9689638612078281,33316
+"Package A, training payloads",CMAT + AWGN,20 to 25,0.9801593959731544,23840
+"Package B, independent payloads",Baseline,-10 to -5,,57
+"Package B, independent payloads",Baseline,-5 to 0,0.08253588516746412,2508
+"Package B, independent payloads",Baseline,0 to 5,0.39578276699029125,6592
+"Package B, independent payloads",Baseline,5 to 10,0.47414706505615595,9438
+"Package B, independent payloads",Baseline,10 to 15,0.5413103294415111,13447
+"Package B, independent payloads",Baseline,15 to 20,0.6218848829854522,15810
+"Package B, independent payloads",Baseline,20 to 25,0.5952937249666221,11984
+"Package B, independent payloads",Baseline + AWGN,-10 to -5,,57
+"Package B, independent payloads",Baseline + AWGN,-5 to 0,0.2850877192982456,2508
+"Package B, independent payloads",Baseline + AWGN,0 to 5,0.5351941747572816,6592
+"Package B, independent payloads",Baseline + AWGN,5 to 10,0.4934308116126298,9438
+"Package B, independent payloads",Baseline + AWGN,10 to 15,0.5674871718598944,13447
+"Package B, independent payloads",Baseline + AWGN,15 to 20,0.6531941808981657,15810
+"Package B, independent payloads",Baseline + AWGN,20 to 25,0.6135680907877169,11984
+"Package B, independent payloads",CMAT + AWGN,-10 to -5,,57
+"Package B, independent payloads",CMAT + AWGN,-5 to 0,0.40709728867623607,2508
+"Package B, independent payloads",CMAT + AWGN,0 to 5,0.7451456310679612,6592
+"Package B, independent payloads",CMAT + AWGN,5 to 10,0.818605636787455,9438
+"Package B, independent payloads",CMAT + AWGN,10 to 15,0.8329738975236112,13447
+"Package B, independent payloads",CMAT + AWGN,15 to 20,0.8931056293485136,15810
+"Package B, independent payloads",CMAT + AWGN,20 to 25,0.8587283044058746,11984

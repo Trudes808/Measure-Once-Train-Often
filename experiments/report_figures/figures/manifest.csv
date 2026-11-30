@@ -49,7 +49,7 @@ with_noise_class/cross_environment,nz_accuracy_by_test_set,7.16,3.11,nz_accuracy
 with_noise_class/cross_environment,nz_noise_detection_by_test_set,7.16,3.11,nz_noise_detection_by_test_set.csv
 with_noise_class/cross_environment,nz_effect_of_noise_class,7.16,3.1,nz_effect_of_noise_class.csv
 with_noise_class/cross_environment,nz_signal_called_noise_vs_snr,7.16,2.3,nz_signal_called_noise_vs_snr.csv
-with_noise_class/cross_environment,nz_what_32_class_models_call_noise,7.16,2.6,nz_what_32_class_models_call_noise.csv
+with_noise_class/cross_environment,nz_what_32_class_models_call_noise,7.16,2.4,nz_what_32_class_models_call_noise.csv
 with_noise_class/cross_environment,nz_transmitter_silent_observations,7.16,3.55,nz_transmitter_silent_observations.csv
 with_noise_class/cross_environment,nz_noise_spectra,7.16,2.15,nz_noise_spectra.csv
 with_noise_class/hcro,nz_hcro_accuracy_vs_snr,3.5,2.45,nz_hcro_accuracy_vs_snr.csv

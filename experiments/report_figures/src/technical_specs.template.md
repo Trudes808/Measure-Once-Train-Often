@@ -4,9 +4,9 @@ This packet collects the figures and result tables of the channel-measurement-au
 three environments: the HCRO field site, the indoor lab (InH) and the POWDER outdoor testbed. This document describes
 each environment, what changes between them, what makes each one hard, and the results.
 
-Every figure and table is generated from saved predictions. The six noise-class models of section 8 were trained and
-evaluated for the packet on 2026-11-27. Every other model is as its experiment left it: none was
-retrained or re-evaluated.
+Every figure and table is generated from saved predictions. The six noise-class models of section 8 were trained for
+the packet on 2026-11-27 and trained again on 2026-11-28 with a label for each observation. Every other model is as
+its experiment left it: none was retrained or re-evaluated.
 
 Contents:
 
@@ -78,12 +78,14 @@ So a curve labelled "Baseline" in an older notebook figure is the model this pac
 * **Accuracy-vs-SNR plots** use 5 dB bins from -10 to 25 dB, drawn at the bin centres. Bins with fewer than 200
   observations are left out.
 * **Campaigns are named by capture date.** "POWDER 10-23" is the POWDER campaign captured on 2026-10-23.
-* **Noise windows have no SNR.** For the noise-class models, "waveform accuracy" is computed over signal windows
-  only, with noise as one more possible wrong answer. Noise windows are reported separately, as the share called
-  noise.
-* **A signal observation can hold no signal.** In 1.8% of the signal observations of the 32-class test sets the
-  transmitter is silent for the whole observation, because a low-duty taste has a pulse gap there. They keep their
-  waveform label in every table and figure. Section 8.5 counts them and gives the results without them.
+* **Noise observations have no SNR.** For the noise-class models, "waveform accuracy" is computed over signal
+  observations only, with noise as one more possible wrong answer. Noise observations are reported separately, as the
+  share called noise.
+* **Section 8 labels each observation. Sections 4 to 7 label each window.** In 1.8% of the observations of the
+  32-class test sets the transmitter is silent for the whole observation, because a low-duty taste has a pulse gap
+  there. The noise-class models of section 8 are trained and scored with these observations labelled noise. The
+  32-class results of sections 5 to 7 are as their experiments left them: every observation carries its window's
+  waveform. Section 8.5 gives the size of the difference.
 * **Every model is one training run** with one seed.
 
 ## 2. Method shared by all environments
@@ -651,8 +653,18 @@ Recall per waveform at SINR >= 0 dB is in section 14.4 and in
 Source: `experiments/noise_class` (README, scripts, `results/`). Figures: `figures/with_noise_class/`. Tables: the
 files in `tables/` whose names start with `nz_`.
 
-The 32-class models have to name a waveform for every window, also when nothing was transmitted. This section adds a
-33rd class, noise, to the 32-class family, as the HCRO noise-class variant did for the six-class family (section 4.2).
+The 32-class models have to name a waveform for every observation, also when nothing was transmitted in it. This
+section adds a 33rd class, noise, to the 32-class family, as the HCRO noise-class variant did for the six-class
+family (section 4.2).
+
+The noise-class models were trained twice.
+
+* **First runs, 2026-11-27.** Every observation carried its window's waveform. These runs showed that some
+  observations of the signal windows hold no transmitted sample: 1.8% in the test sets and 1.9% in the training set.
+* **The models reported here, 2026-11-28.** Each observation is labelled by itself: one in which the transmitter is
+  silent throughout is noise. Every figure and table of this section is from these models.
+
+Section 8.5 compares the two sets of runs.
 
 ### 8.1 What was retrained
 
@@ -669,20 +681,37 @@ channel libraries and the physical channel mapping are unchanged.
 | CMAT + AWGN | `nz_p1107_cmat` | `p1107_cmat` | POWDER 11-07 |
 
 * **All six train on the same 33-class set.** Only the augmentation differs, as for the 32-class models.
-* **Noise never goes through a channel.** Receiver noise is added after the channel, so CMAT skips the channel step
-  for the noise class. AWGN is still added to it in the AWGN-trained models.
+* **Labels are per observation.** A 1024-sample window gives two observations of 544 samples (section 2.1). An
+  observation whose synthetic samples are all zero is labelled noise, whatever the window's waveform. This relabels
+  4,944 of the 256,000 observations of the waveform windows: 19.7% of Pulsed-CW, 11.6% of Phase-Coded-Binary, 11.5%
+  of Polyphase-Coded, 10.8% of LFM-Repeated, 3.4% of Costas and under 2% of 13 other classes
+  (`experiments/noise_class/results/train_silent_observations.csv`).
+* **What a relabelled observation holds.** A window is augmented and normalised as a whole before an observation is
+  cut from it. With AWGN in training, a silent observation therefore holds noise at 3 to 30 dB below the window's
+  power. In the Baseline, which adds no noise, it holds zeros.
+* **Class sizes.** Noise has 12,936 observations: 7,992 from the 3,996 noise windows and the 4,944 silent ones. A
+  waveform class has 8,000 less its silent ones, down to 6,423 for Pulsed-CW.
+* **Noise windows never go through a channel.** Receiver noise is added after the channel, so CMAT skips the channel
+  step for the windows of the noise class. AWGN is still added to them in the AWGN-trained models. A waveform window
+  goes through its channel as a whole, silent observations included.
+* **The split is unchanged.** Training, validation and calibration hold the same observations as in the first
+  runs, so the data of the two sets of runs differs only in the labels of the silent observations.
+* **The first runs are kept** in `experiments/noise_class/v1_window_labels/`, with their checkpoints, logs and
+  predictions.
 * **Not retrained:** the random-phase model and the other ablation models (held-out runs, link libraries, AWGN
   ranges, original FFT mapping). The six-class POWDER 10-09 models have no noise-class version.
 
-### 8.2 Where the noise windows come from
+### 8.2 Where the noise observations come from
 
-No capture in these campaigns was recorded with the transmitter off, so the noise is taken from the test captures
-themselves.
+No capture in these campaigns was recorded with the transmitter off, so the noise is taken from the captures
+themselves, where the transmitter is silent. Every cleaned array is aligned sample for sample with its source taste,
+and the tastes keep their padding and pulse gaps as exact zeros. Noise observations are of two kinds.
 
-* **Transmitter-silent windows.** Every cleaned array is aligned sample for sample with its source taste, and the
-  tastes keep their padding and pulse gaps as exact zeros. A 1024-sample window is a noise window when the aligned
-  source is zero over the whole window and over a guard on both sides. The guard is 10 microseconds or 64 samples,
-  whichever is longer, and it must lie inside the array.
+**Noise windows** fill the noise class in training and give each test set a block of noise.
+
+* **Rule.** A 1024-sample window is a noise window when the aligned source is zero over the whole window and over a
+  guard on both sides. The guard is 10 microseconds or 64 samples, whichever is longer, and it must lie inside the
+  array.
 * **How much there is.** 8,146 of the 45,243 cleaned arrays hold at least one such window. They belong to 19 classes:
   the bursty protocols and the pulsed radar waveforms. The modulation and analog classes have no silent stretches.
 * **Power gate.** The cleaning pipeline restores each taste's source amplitude, so the noise power of an array
@@ -692,110 +721,157 @@ themselves.
 * **Train and test captures are disjoint.** In each test set the captures that hold silent windows are put in name
   order. Every third one gives training noise and the others give test noise.
 
+**Transmitter-silent observations of signal windows** are in the 32-class test sets already, under a waveform label.
+
+* **Why they exist.** The two observations of a window start at samples 0 and 480. The signal test sets accepted a
+  window when it held at least half of its taste's duty cycle. In a low-duty taste one of the two observations can
+  lie entirely in a pulse gap.
+* **Rule.** An observation is transmitter-silent when the aligned source is zero at every one of its 544 samples
+  (`experiments/noise_class/active_fraction.py`). No guard is applied.
+* **How many.** 12,638 of the 720,328 observations of the signal windows, or 1.8%. In windows at SINR >= 0 dB it is
+  4,768 of 441,346, or 1.1%.
+* **Which classes.** In windows at SINR >= 0 dB they are 19.2% of the Pulsed-CW observations, 10.5% of
+  Phase-Coded-Binary, 9.5% of Polyphase-Coded, 9.0% of LFM-Repeated, 2.5% of Costas and 1.2% of Bluetooth.
+* **They hold only noise.** A window's noise power follows from its power and its SINR. In the 1,864 silent
+  observations of windows at SINR >= 10 dB the received power is within 0.6 dB of it, with a median difference of
+  0.0 dB. The 208 of them that lie within 16 samples of a transmitted sample are within 0.5 dB.
+* **Many lie close to a pulse.** The median distance to the nearest transmitted sample is 136 samples, and 48% of the
+  silent observations lie closer to one than the guard of a noise window allows. The power check above is the reason
+  no guard is used here.
+* **Pulse edges stay signal.** In 1,923 more observations the transmitter is on for under 5% of the samples. They
+  keep their waveform label.
+
 {{table:nz_noise_windows}}
 
-* **Training noise class:** 1,996 real windows, about 500 from each of the four campaigns, plus 2,000 synthetic
-  complex white Gaussian windows. That is 3,996 windows against 4,000 for each waveform class.
+* **Training noise class:** 1,996 measured windows, about 500 from each of the four campaigns, 2,000 synthetic
+  complex white Gaussian windows, and the 4,944 silent observations of the synthetic waveform windows (section 8.1).
 * **Test noise:** each test set gets as many noise windows as its average waveform class has, 11,595 windows and
-  23,190 observations in all.
-* **Signal windows are unchanged.** The signal part of each test set is the 32-class test set, window for window, so
-  the two model families can be compared on identical observations.
+  23,190 observations in all. With the 12,638 transmitter-silent observations the ten sets hold 35,828 noise
+  observations.
+* **Signal observations** are the observations of the 32-class test sets in which the transmitter is on: 707,690 in
+  all and 436,578 at SINR >= 0 dB. They are in the same order as in the 32-class evaluation, so the two model
+  families can be compared on identical observations.
+* **SINR is measured over the whole window.** A noise observation has none. Where a table says "window SINR", a
+  silent observation is counted under the SINR of the pulse in the other half of its window.
 
 ### 8.3 Results
 
 Waveform accuracy is the accuracy over the signal observations, with noise as one more wrong answer a model can
-give. The noise windows are scored separately, as the share called noise.
+give. The noise observations are scored separately, as the share called noise.
 
 {{table:nz_accuracy_summary @@ cols=test set;signal observations, SNR ≥ 0 dB;Baseline, waveform accuracy;Baseline + AWGN, waveform accuracy;CMAT + AWGN, waveform accuracy;noise observations;Baseline, noise called noise;Baseline + AWGN, noise called noise;CMAT + AWGN, noise called noise;CMAT + AWGN, signal called noise}}
 
-* **Waveform accuracy with CMAT + AWGN** is 93.6-96.2% at SINR >= 0 dB on eight of the nine sets that carry training
-  payloads, 89.0% on the small POWDER 10-16 USTAR set and 83.0% on InH package B. Pooled, it is 90.6% on InH and 95.0%
-  on POWDER.
-* **The baselines** score 56.7-68.3% with AWGN and 34.3-61.2% without.
-* **Noise windows called noise:** 79.5-99.3% with CMAT + AWGN. Over all ten sets the three models are within 2.2
-  points of each other: 92.4% for Baseline, 90.2% for Baseline + AWGN and 91.5% for CMAT + AWGN.
-* **Signal windows at SINR >= 0 dB called noise:** 0.2-2.6% with CMAT + AWGN, 0.9-7.6% with Baseline + AWGN and
-  2.9-40.1% with Baseline.
+* **Waveform accuracy with CMAT + AWGN** is 92.3-96.6% at SINR >= 0 dB on the nine sets that carry training
+  payloads and 84.5% on InH package B. Pooled, it is 91.8% on InH and 95.7% on POWDER.
+* **The baselines** score 50.7-69.7% with AWGN and 35.0-61.5% without. Pooled, Baseline + AWGN is at 62.5% on InH and
+  67.2% on POWDER.
+* **Noise observations called noise:** 76.3-100.0% with CMAT + AWGN. Over all ten sets it is 94.8% for Baseline,
+  92.5% for Baseline + AWGN and 90.6% for CMAT + AWGN.
+* **Signal observations at SINR >= 0 dB called noise:** 0.2-1.4% with CMAT + AWGN, 0.2-7.0% with Baseline + AWGN and
+  3.0-39.7% with Baseline.
 * **HCRO for comparison:** the six-class noise variant of section 4 scores 94.5% with CMAT + AWGN, calls 99.6% of its
   noise windows noise and calls 0.8% of its signal windows noise.
+
+The two kinds of noise observation, each by itself:
+
+{{table:nz_noise_recall_by_source @@ cols=test set;noise-window observations;Baseline, noise windows;Baseline + AWGN, noise windows;CMAT + AWGN, noise windows;transmitter-silent observations;Baseline, transmitter silent;Baseline + AWGN, transmitter silent;CMAT + AWGN, transmitter silent}}
+
+* **Both kinds are recognised.** Over the ten sets the three models call 93.4%, 91.2% and 89.2% of the noise-window
+  observations noise, and 97.2%, 94.8% and 93.3% of the transmitter-silent ones.
+* **The gap between the two kinds is their sample rates.** The noise windows hold more of the hard cases of section
+  8.6: 30% of their observations are at 30.72 MS/s, against 18% of the silent ones, and 762 of the 789 noise
+  observations at 40 MS/s come from noise windows. At equal sample rate CMAT + AWGN recognises the two kinds alike:
+  95.0% and 96.2% up to 20 MS/s, and 79.8% and 81.6% at 30.72 MS/s.
+* **Lowest:** the X310 roof receiver on 11-07, where CMAT + AWGN recognises 71.5% of the noise-window observations
+  and 84.7% of the silent ones.
 
 Figures: `nz_accuracy_by_test_set`, `nz_noise_detection_by_test_set`. The models and their validation accuracy are in
 section 14.6, and recall per class in section 14.7.
 
-### 8.4 What the noise class changes on the signal windows
+### 8.4 What the noise class changes on the signal observations
 
-The signal observations are the same as in the 32-class evaluation, so each row compares two models on identical
-data.
+Each row compares a 32-class model and its 33-class copy on the same observations: the ones in which the
+transmitter is on. The 32-class values are therefore slightly above those of sections 5 to 7, which also count the
+silent observations under their window's waveform. For CMAT + AWGN it is 91.9% against 91.2% on InH and 95.5%
+against 94.7% on POWDER.
 
 {{table:nz_vs_32_classes}}
 
-* **CMAT + AWGN** moves by -1.6 to +1.6 points on nine sets and by -4.0 points on the USTAR set. Pooled, InH goes from
-  91.2% to 90.6% and POWDER from 94.7% to 95.0%.
-* **Baseline + AWGN** gains 0.7-1.8 points on nine sets. The two runs did not train equally long: the 32-class run
-  stopped early at epoch 79 and the 33-class run went to epoch 120. The gain cannot be assigned to the noise class.
-* **Baseline** moves by -0.8 to +0.6 points on nine sets and loses 5.6 points on the USTAR set, where it calls 40% of
-  the signal windows noise.
-* **The USTAR set is small:** 1,360 observations in 5 classes at SINR >= 0 dB. The CMAT + AWGN loss there is
-  OFDM-Generic, which has 864 of those observations and goes from 93.2% to 86.3%.
-* **Package B, -1.6 points:** the loss is in the payload-dependent modulations and none of it involves noise. QPSK goes
-  from 76.8% to 29.8%, with 49% now called 8PSK, and 8PSK goes from 48.5% to 63.3%. The two training runs place the
-  boundary between these classes differently on payloads that neither of them saw.
-* **One class loses to the noise class: Pulsed-CW.** Its recall with CMAT + AWGN falls from 95.6% to 79.8% on InH and
-  from 96.3% to 80.1% on POWDER, and 18% of its windows are called noise. Section 8.5 shows that these are
-  observations in which the transmitter is silent.
-* **Every other POWDER waveform** moves by 4.3 points or less.
+* **CMAT + AWGN** moves by -0.2 to +1.2 points on nine sets and by -1.6 points on the USTAR set. Pooled, InH goes from
+  91.9% to 91.8% and POWDER from 95.5% to 95.7%.
+* **Baseline + AWGN** gains 0.7-3.3 points on nine sets and loses 6.8 points on the USTAR set. The two runs did not
+  train equally long: the 32-class run stopped early at epoch 79 and the 33-class run went to epoch 120. The gain
+  cannot be assigned to the noise class.
+* **Baseline** moves by -1.4 to +0.2 points on nine sets and loses 5.2 points on the USTAR set, where it calls 40% of
+  the signal observations noise.
+* **The USTAR set is small:** 1,347 signal observations in 5 classes at SINR >= 0 dB. OFDM-Generic has 864 of them,
+  and its recall with CMAT + AWGN goes from 93.2% to 91.3%.
+* **Per waveform, CMAT + AWGN, ten sets pooled:** the largest changes are QAM64 at -3.5 points, WiFi-11g at +2.9,
+  QAM16 at +2.1, LFM-Repeated at -2.1 and QPSK at +2.0. Every other waveform moves by 1.5 points or less.
+* **No waveform loses to the noise class.** Pulsed-CW recall is 98.2% with 32 classes and 97.4% with 33, and 0.6% of
+  its observations are called noise. The waveform most often called noise is WiFi-11ax, at 4.4% of its observations,
+  then LFM-Repeated at 2.3%, WiFi-11n at 1.2% and WiFi-11g at 1.0%. Every other waveform is at 0.6% or less.
 
 Figure: `nz_effect_of_noise_class`.
 
-### 8.5 Signal observations in which the transmitter is silent
+### 8.5 What labelling per observation changed
 
-Some observations that carry a waveform label hold no transmitted sample.
+The first runs and the retrained models are compared here. The first runs are scored twice: with every observation
+under its window's waveform, as they were trained, and with the silent observations counted as noise.
 
-* **Why they exist.** A 1024-sample window gives the classifier two observations of 544 samples, starting at samples
-  0 and 480. The signal test sets accepted a window when it held at least half of its taste's duty cycle. In a
-  low-duty taste one of the two observations can lie entirely in a pulse gap.
-* **How many.** 12,638 of the 720,328 signal observations of the ten test sets, or 1.8%. At SINR >= 0 dB it is 4,768
-  of 441,346, or 1.1%. The SINR is measured over the whole window, so a silent observation carries the SINR of the
-  pulse in the other half.
-* **Which classes.** At SINR >= 0 dB they are 19.2% of the Pulsed-CW observations, 10.5% of Phase-Coded-Binary, 9.5%
-  of Polyphase-Coded, 9.0% of LFM-Repeated, 2.5% of Costas and 1.2% of Bluetooth.
-* **How they were found.** `experiments/noise_class/active_fraction.py` counts, for every observation, the samples
-  at which the aligned source taste is nonzero. An observation is silent when that count is zero. No guard is
-  applied, so a silent observation next to a pulse can still hold its multipath tail.
+{{table:nz_observation_labels_effect}}
 
-{{table:nz_transmitter_silent_observations @@ cols=test set;signal observations;transmitter silent;share silent;share silent at SINR ≥ 0 dB;Baseline + AWGN, 32 classes: silent called Pulsed-CW;CMAT + AWGN, 32 classes: silent called Pulsed-CW;Baseline + AWGN, 33 classes: silent called noise;CMAT + AWGN, 33 classes: silent called noise}}
+* **The scoring moves the numbers.** Under window labels a model that calls a silent observation noise is counted
+  wrong. Scoring the first runs per observation raises CMAT + AWGN from 90.6% to 91.5% on InH and from 95.0% to
+  96.1% on POWDER. The three 10-23 links gain most, 1.6 to 2.4 points.
+* **Retraining barely moves the waveform accuracy.** On the same labels the retrained CMAT + AWGN models are at
+  91.8% on InH and 95.7% on POWDER, +0.3 and -0.4 points from the first runs. Per test set the change is -0.8 to
+  +2.4 points. Over the ten sets Baseline + AWGN moves by -0.3 points and Baseline by -0.9.
+* **The first runs already called the silent observations noise:** 94.0% with CMAT + AWGN, against 93.3% after
+  retraining. Their training split held 5,570 observations of noise windows, labelled noise, and 3,435 silent
+  observations labelled with one of 18 waveforms, at most 1,090 of them with the same waveform.
+* **Two runs of one recipe differ by as much.** The two sets of runs do not share a random seed, so each difference
+  in the table is the relabelling plus the run-to-run variation. On package B the first CMAT + AWGN run called 49% of
+  the QPSK observations 8PSK and scored 29.8% on QPSK. The retrained run scores 84.3% there, and the 32-class run
+  76.8%.
+* **Noise windows called noise** go from 91.5% to 89.2% with CMAT + AWGN and rise by 1.0 point with each baseline.
+  The CMAT + AWGN loss is on the X310 link of 11-07 and on InH (section 8.6).
+* **Weak signals are called noise slightly sooner.** The SINR at which half of the signal observations are called
+  noise is 0.2 to 1.7 dB higher than in the first runs, for all three models on InH and on POWDER. With CMAT + AWGN
+  on POWDER, 69% of the signal observations at -10 to -5 dB are called noise, against 57% in the first runs.
+* **The synthetic validation accuracy rises by 0.5 to 2.3 points.** In the first runs 1.9% of the validation
+  observations carried a waveform label that the observation could not show. For Baseline + AWGN the validation
+  accuracy goes from 95.3% to 97.2%, and its validation recall of Pulsed-CW from 80.6% to 99.7%.
 
-* **The 33-class models call them noise:** 96.6% with Baseline, 93.9% with Baseline + AWGN and 94.0% with CMAT + AWGN.
-* **The 32-class models had no such label.** The two AWGN-trained models called 84% and 81% of them Pulsed-CW, and
-  Baseline called 91% of them WiFi-11ax. These are the labels the same models give to noise windows (section 8.7).
-* **Pulsed-CW recall in the 32-class results is partly this fallback.** A silent Pulsed-CW observation was called
-  Pulsed-CW 86% of the time and counted correct. With the transmitter on, Pulsed-CW recall is 98.2% with 32 classes
-  and 98.6% with 33.
+What the 32-class models call the transmitter-silent observations:
+
+{{table:nz_transmitter_silent_observations @@ cols=test set;observations of signal windows;transmitter silent;share silent;share silent, window SINR ≥ 0 dB;Baseline + AWGN, 32 classes: silent called Pulsed-CW;CMAT + AWGN, 32 classes: silent called Pulsed-CW;CMAT + AWGN, 33 classes: silent called noise}}
+
+* **The 32-class models have no label for them.** The two AWGN-trained models call 84% and 81% of them Pulsed-CW,
+  and Baseline calls 91% of them WiFi-11ax. These are the labels the same models give to noise windows (section
+  8.7).
+* **Pulsed-CW recall of the 32-class models is partly this fallback.** A silent observation of a Pulsed-CW window is
+  called Pulsed-CW 86% of the time and counted correct.
 
 {{table:nz_low_duty_classes}}
 
-* **Most signal windows called noise are these observations.** Of the 5,736 signal observations at SINR >= 0 dB that
-  CMAT + AWGN calls noise, 77% are transmitter-silent: 85% on InH and 71% on POWDER. With the transmitter on,
-  CMAT + AWGN calls 0.3% of the observations noise.
-* **With the transmitter on, the noise class costs nothing.** CMAT + AWGN scores 93.8% with 33 classes and 93.7% with
-  32 over the ten sets: 91.5% against 91.9% on InH and 96.1% against 95.5% on POWDER.
-
-{{table:nz_vs_32_classes_transmitter_on @@ rows=^(InH, both|POWDER, all|all ten)}}
-
-The full table per test set is `tables/nz_vs_32_classes_transmitter_on`.
-
-* **This also applies to sections 5 to 7.** The 32-class test sets hold the same observations. On the silent ones at
-  SINR >= 0 dB the 32-class CMAT + AWGN models score 24%, nearly all of it on Pulsed-CW windows, and the 33-class
-  models score under 1%.
-* **The training set holds them too.** The synthetic windows were cut with the same rule. 4,944 of the 256,000
-  observations of the 32 waveform classes in the synthetic set are transmitter-silent: 19.7% of Pulsed-CW, 11.6% of
-  Phase-Coded-Binary, 11.5% of Polyphase-Coded, 10.8% of LFM-Repeated and 3.4% of Costas
-  (`experiments/noise_class/results/train_silent_observations.csv`). With AWGN in training they are noise-only
-  examples labelled with a waveform, most often Pulsed-CW. This is the likely source of the Pulsed-CW fallback of the
-  AWGN-trained 32-class models. It was not tested by training without them.
-* **They were left as they are.** The 33-class synthetic set keeps these observations under their waveform labels,
-  beside 7,992 observations labelled noise, and the test sets keep them as signal. Labelling them noise, or leaving
-  them out, in training and in test would remove the conflict. It needs new training runs.
+* **With window labels the noise class seemed to cost Pulsed-CW 17 points:** 96.0% with 32 classes against 78.7%
+  with 33. With observation labels it is 98.2% against 97.4%.
+* **The other low-duty classes gain about 10 points in both families** when the silent observations are taken out
+  of the signal. Phase-Coded-Binary goes from 87% to 97%, Polyphase-Coded from 87% to 96-97% and LFM-Repeated from
+  77-79% to 85-87%. Their silent observations were wrong under either model: Pulsed-CW with 32 classes, noise with
+  33.
+* **This applies to sections 5 to 7 as well.** The 32-class test sets hold the same observations under window
+  labels. On the silent ones at SINR >= 0 dB the 32-class CMAT + AWGN models are counted correct 24% of the time,
+  nearly all of it on Pulsed-CW windows. Without them the pooled 32-class CMAT + AWGN accuracy goes from 92.9% to
+  93.7%.
+* **The 32-class training set holds them too,** under waveform labels: 4,944 silent observations, 1,577 of them
+  labelled Pulsed-CW. With AWGN in training they hold only noise, which makes them the likely source of the
+  Pulsed-CW fallback of the AWGN-trained 32-class models. It was not tested by training a 32-class model without
+  them.
+* **Pulse edges are still signal.** 811 signal observations at SINR >= 0 dB have the transmitter on for under 5% of
+  their samples. CMAT + AWGN names the right waveform for 31% of them and calls 38% noise. With the transmitter on
+  for more than half of the observation it calls 0.2% noise.
 
 Figure: `nz_transmitter_silent_observations`.
 
@@ -803,20 +879,25 @@ Figure: `nz_transmitter_silent_observations`.
 
 Recall of the noise class by sample rate is in `tables/nz_noise_recall_by_sample_rate`.
 
-* **By receiver, CMAT + AWGN:** 99.2% on the B210 of 10-16, 96.2% on the B210 links of 10-23 and 11-07, 92.0% on
-  the N320 of InH and 80.3% on the X310 roof receiver, 86.7% on 10-23 and 79.5% on 11-07.
-* **By sample rate, all ten sets:** up to 20 MS/s the three models recognise 98.7%, 96.1% and 95.8% of the noise
-  windows. At 30.72 MS/s it is 88.6%, 82.5% and 85.7%, and at 40 MS/s it is 6.0%, 50.8% and 63.8%.
+* **By receiver, CMAT + AWGN:** 99.9% on the B210 of 10-16, 97.7% on the B210 links of 10-23 and 11-07, 89.1% on
+  the N320 of InH and 77.5% on the X310 roof receiver, 87.2% on 10-23 and 76.3% on 11-07.
+* **By sample rate, all ten sets:** up to 20 MS/s the three models recognise 99.0%, 97.3% and 95.5% of the noise
+  observations. At 30.72 MS/s it is 89.8%, 83.9% and 80.3%, and at 40 MS/s it is 18.5%, 48.2% and 64.9%.
 * **40 MS/s windows.** They are wider than the 30.72 MS/s capture, so their noise fills 77% of the band and has
-  edges. The models take it for a wideband OFDM signal: on InH, CMAT + AWGN calls 60% of these windows OFDM-Generic.
-  Recall at 40 MS/s is 98% on 10-16, 86% on the 11-07 B210 links, 48% on the 11-07 X310 link and 39% on InH.
-* **X310 at full band.** At 30.72 MS/s CMAT + AWGN recognises 59.5% of the X310 noise windows and the baselines
-  69-70%. On 11-07 the misses go to WiFi-11ax (17%), OFDM-Generic (15%) and WiFi-11g (7%). At 20 MS/s and below the
-  same receiver's noise is recognised 94% of the time.
-* **It is the receiver, not the transmitter.** On the 11-07 X310 link the CMAT + AWGN recall at 30.72 MS/s is 52-63%
+  edges. The models take it for a wideband OFDM signal: on InH, CMAT + AWGN calls 56% of these noise windows
+  OFDM-Generic. Recall at 40 MS/s is 99% on 10-16, 92% on the 11-07 B210 links, 44% on InH and 37% on the 11-07
+  X310 link.
+* **X310 at full band.** At 30.72 MS/s CMAT + AWGN recognises 39% of the X310 noise windows, Baseline + AWGN 65% and
+  Baseline 70%. On 11-07 the CMAT + AWGN misses go to OFDM-Generic (31%), WiFi-11g (17%) and WiFi-11ax (10%). At
+  20 MS/s and below the same receiver's noise is recognised 94% of the time.
+* **That number is not stable between runs.** The first 11-07 CMAT + AWGN run recognised 57% of the full-band noise
+  windows of the 11-07 X310 link, and the retrained run recognises 34%. The other retrained models, run on the same
+  windows, range from 26% for the InH CMAT model to 96% for the 10-09 one. The 10-09 model pays for it on the
+  signal: it calls 4.0% of that link's signal observations at SINR >= 0 dB noise, against 0.2% for the 11-07 model.
+* **It is the receiver, not the transmitter.** On the 11-07 X310 link the CMAT + AWGN recall at 30.72 MS/s is 28-37%
   at every TX gain from 40 to 75 dB.
-* **DC tone on InH.** CMAT + AWGN calls 7-10% of the InH noise windows at 1.92 and 3.84 MS/s DSB-AM, and 3-4% at
-  7.68 MS/s. The two baselines recognise 96-100% of the noise windows at these rates. In a 3.84 MS/s window the tone
+* **DC tone on InH.** CMAT + AWGN calls 21% of the InH noise windows at 1.92 MS/s DSB-AM, 16% at 3.84 MS/s and 8% at
+  7.68 MS/s. The two baselines recognise 97-100% of the noise windows at these rates. In a 3.84 MS/s window the tone
   at DC stands 10 dB above the noise density.
 * **Few training examples of these kinds.** Of the 1,996 measured training windows, 79 are at 40 MS/s and 93 are
   X310 windows at 30.72 MS/s.
@@ -827,33 +908,33 @@ Figure: `nz_noise_spectra`.
 
 {{table:nz_signal_called_noise_by_snr}}
 
-* **Where the models give up.** The SINR at which half of the signal windows are called noise is -8.7 dB on InH and
-  -6.8 dB on POWDER with CMAT + AWGN, -7.4 dB and -5.5 dB with Baseline + AWGN, and -1.0 dB and -1.2 dB with
+* **Where the models give up.** The SINR at which half of the signal observations are called noise is -8.2 dB on
+  InH and -5.8 dB on POWDER with CMAT + AWGN, -7.2 dB and -5.4 dB with Baseline + AWGN, and -0.6 dB and -0.9 dB with
   Baseline. On HCRO it is -8.4 dB of wideband SNR with CMAT + AWGN.
-* **Below -15 dB on POWDER** the three models call 92%, 94% and 95% of the 75,480 signal observations noise. The
+* **Below -15 dB on POWDER** the three models call 94%, 95% and 94% of the 72,687 signal observations noise. The
   32-class models named a waveform for the same observations: Baseline said WiFi-11ax for 74%, Baseline + AWGN said
   Pulsed-CW for 77%, and CMAT + AWGN said Pulsed-CW for 49% and FHFM for 36%.
-* **The 11-07 sweep shows the same against TX gain.** On the X310 link CMAT + AWGN calls 78% of the signal windows
-  noise at 40 dB gain, where the median SINR is -15.9 dB, 13% at 55 dB, and 2-4% from 60 dB up
-  (`tables/nz_powder1107_by_tx_gain`).
+* **The 11-07 sweep shows the same against TX gain.** On the X310 link CMAT + AWGN calls 77% of the signal
+  observations noise at 40 dB gain, where the median SINR is -15.9 dB, 12% at 55 dB, 2.7% at 60 dB and 0.4% or less
+  from 65 dB up (`tables/nz_powder1107_by_tx_gain`).
 
-What the 32-class models name a real noise window:
+What the 32-class models name a noise observation:
 
 {{table:nz_32_class_models_on_noise}}
 
-* **Each 32-class model has one fallback label.** Baseline names 77-95% of the noise windows WiFi-11ax. The
-  AWGN-trained models name 66-89% Pulsed-CW. The exception is the 10-16 CMAT model, which names 58% FHFM and 38%
+* **Each 32-class model has one fallback label.** Baseline names 81-96% of the noise observations WiFi-11ax. The
+  AWGN-trained models name 71-91% Pulsed-CW. The exception is the 10-16 CMAT model, which names 51% FHFM and 47%
   Pulsed-CW.
-* **All-window accuracy is lower with the noise class and is not comparable.** Over all POWDER observations
-  CMAT + AWGN scores 54.3% with 33 classes and 55.8% with 32. Below -5 dB the fallback label of a 32-class model is
-  right for the Pulsed-CW windows, and noise is right for no signal window.
+* **All-observation accuracy is lower with the noise class and is not comparable.** Over all POWDER signal
+  observations CMAT + AWGN scores 54.5% with 33 classes and 56.5% with 32. Below -5 dB the fallback label of a
+  32-class model is right for the Pulsed-CW observations, and noise is right for no signal observation.
 
 Figures: `nz_signal_called_noise_vs_snr`, `nz_what_32_class_models_call_noise`.
 
 ### 8.8 POWDER, all days, with the noise class
 
-The pooling is that of section 6.6: the eight test sets of 10-16, 10-23 and 11-07, each window scored by its own
-campaign's CMAT model.
+The pooling is that of section 6.6: the eight test sets of 10-16, 10-23 and 11-07, each observation scored by its
+own campaign's CMAT model.
 
 {{table:nz_powder_all_days_results @@ cols=test sets;observations, SNR ≥ 0 dB;Baseline, SNR ≥ 0 dB;Baseline + AWGN, SNR ≥ 0 dB;CMAT + AWGN, SNR ≥ 0 dB;noise observations;Baseline, noise called noise;Baseline + AWGN, noise called noise;CMAT + AWGN, noise called noise}}
 
@@ -861,15 +942,15 @@ Pooled waveform accuracy by SINR bin:
 
 {{table:nz_powder_all_days_accuracy_by_sinr}}
 
-* **Over all days, CMAT + AWGN scores 95.0% at SINR >= 0 dB.** Baseline + AWGN scores 66.6% and Baseline 57.4%. The
-  32-class values are 94.7%, 65.1% and 57.4%.
-* **The days agree:** 93.1%, 93.9% and 95.6% with CMAT + AWGN.
-* **Against SINR:** CMAT + AWGN reaches 90.9% at 0 to 5 dB, 95.0% at 5 to 10 dB and 99.3% at 20 to 25 dB. Below 0 dB
-  it scores 66.7% at -5 to 0 dB and 13.9% at -10 to -5 dB.
-* **Noise:** the three models call 91.3%, 90.7% and 91.2% of the 14,930 noise observations noise. By day,
-  CMAT + AWGN recognises 99.2%, 93.1% and 88.2%. The 11-07 value is pulled down by the X310 link.
-* **Per waveform:** CMAT + AWGN is at 95% recall or more on 20 of the 32 waveforms and at 90% or more on 25. The
-  lowest are WiFi-11ax at 75.1%, LFM-Repeated at 79.9%, Pulsed-CW at 80.1% and WiFi-11n at 82.8%.
+* **Over all days, CMAT + AWGN scores 95.7% at SINR >= 0 dB.** Baseline + AWGN scores 67.2% and Baseline 57.4%. The
+  32-class values on the same observations are 95.5%, 65.6% and 58.0%.
+* **The days agree:** 93.4%, 96.3% and 95.6% with CMAT + AWGN.
+* **Against SINR:** CMAT + AWGN reaches 91.6% at 0 to 5 dB, 96.2% at 5 to 10 dB and 99.3% at 20 to 25 dB. Below 0 dB
+  it scores 65.8% at -5 to 0 dB and 12.4% at -10 to -5 dB.
+* **Noise:** the three models call 94.2%, 92.4% and 91.3% of the 24,540 noise observations noise. By day,
+  CMAT + AWGN recognises 99.9%, 95.6% and 87.3%. The 11-07 value is pulled down by the X310 link.
+* **Per waveform:** CMAT + AWGN is at 95% recall or more on 23 of the 32 waveforms and at 90% or more on 28. The
+  lowest are WiFi-11ax at 71.6%, LFM-Repeated at 85.1%, WiFi-11n at 85.4% and 5G-NR-DL at 87.1%.
 
 Figures: `figures/with_noise_class/powder/all_days/`. The recall per class is in
 `tables/nz_powder_all_days_recall_per_waveform`.
@@ -877,25 +958,28 @@ Figures: `figures/with_noise_class/powder/all_days/`. The recall per class is in
 ### 8.9 Findings
 
 1. **The noise class costs no waveform accuracy.** On the observations with the transmitter on, CMAT + AWGN scores
-   93.8% with 33 classes and 93.7% with 32 at SINR >= 0 dB, over the ten test sets.
-2. **All three models learn the noise class about equally.** They recognise 90-92% of the noise windows. Noise never
-   passes through a channel in training, so the CMAT gain stays in the waveform classes: 28 points over
-   Baseline + AWGN on InH and on POWDER.
-3. **The noise class replaces a fallback label.** A 32-class model names most noise windows with one waveform:
-   WiFi-11ax without AWGN in training, Pulsed-CW with it. The 33-class models call those windows noise.
-4. **Pulsed-CW recall of the 32-class models was partly that fallback.** In 19% of the Pulsed-CW observations the
-   transmitter is silent. The 32-class models were counted correct on most of them. With the transmitter on,
-   Pulsed-CW recall is 98% with either class set.
-5. **About 1% of the signal observations at SINR >= 0 dB hold no transmitted sample.** They are 77% of what
-   CMAT + AWGN calls noise among the signal observations at that SINR. The training set holds the same kind of
-   observation under waveform labels.
-6. **CMAT + AWGN holds on to weak signals longest.** Half of the signal windows are called noise at -8.7 dB on InH
-   and -6.8 dB on POWDER, against about -1 dB for the baseline trained without AWGN.
-7. **Noise is missed where its spectrum is not flat.** With CMAT + AWGN, recall is 96% up to 20 MS/s, 86% at
-   30.72 MS/s and 64% at 40 MS/s, where the window is wider than the capture. At 30.72 MS/s the X310 roof receiver's
-   noise is recognised 60% of the time.
-8. **The largest change between the two model families is not about noise.** QPSK recall on InH package B differs by
-   47 points between the 32-class and the 33-class run, and no QPSK window is called noise.
+   93.7% with 33 classes and 93.7% with 32 at SINR >= 0 dB, over the ten test sets: 91.8% against 91.9% on InH and
+   95.7% against 95.5% on POWDER.
+2. **The CMAT gain is unchanged.** CMAT + AWGN is 29 points above Baseline + AWGN on InH and 28 points above it on
+   POWDER. Noise windows never pass through a channel in training, so the gain stays in the waveform classes.
+3. **All three models learn the noise class.** They recognise 91-95% of the 35,828 noise observations: 89-93% of
+   those from noise windows and 93-97% of the transmitter-silent ones.
+4. **The noise class replaces a fallback label.** A 32-class model names most noise observations with one waveform:
+   WiFi-11ax without AWGN in training, Pulsed-CW with it. The 33-class models call them noise.
+5. **Labelling per observation changed the scores more than the models.** Counting the silent observations as noise
+   raises CMAT + AWGN by 1.0 point over the ten sets. Retraining with those labels moves it by less than 0.1 point.
+   The first runs already called 94% of the silent observations noise.
+6. **Pulsed-CW recall of the 32-class models was partly the fallback.** In 19% of the Pulsed-CW observations the
+   transmitter is silent, and the 32-class models were counted correct on most of them. With the transmitter on,
+   Pulsed-CW recall is 98% with 32 classes and 97% with 33.
+7. **CMAT + AWGN holds on to weak signals longest.** Half of the signal observations are called noise at -8.2 dB on
+   InH and -5.8 dB on POWDER, against -0.6 dB and -0.9 dB for the baseline trained without AWGN.
+8. **Noise is missed where its spectrum is not flat.** With CMAT + AWGN, recall is 95.5% up to 20 MS/s, 80.3% at
+   30.72 MS/s and 64.9% at 40 MS/s, where the window is wider than the capture. At 30.72 MS/s the X310 roof
+   receiver's noise windows are recognised 39% of the time, against 59% in the first runs.
+9. **Run-to-run variation is as large as most differences in this section.** QPSK recall on InH package B is 76.8%
+   with the 32-class run, 29.8% with the first 33-class run and 84.3% with the retrained one. Neither 33-class run
+   calls a QPSK observation noise.
 
 ## 9. Figure index and suggested captions
 
@@ -990,19 +1074,20 @@ Notes on four of these:
 
 ### 9.6 Noise-class models, `figures/with_noise_class/`
 
-Every file name starts with `nz_`. "Waveform accuracy" is accuracy over signal windows, with noise as one more
-possible wrong answer.
+Every file name starts with `nz_`. "Waveform accuracy" is accuracy over signal observations, with noise as one more
+possible wrong answer. In the 32-class family a noise observation comes from a noise window or is a transmitter-silent
+observation of a signal window (section 8.2).
 
 `cross_environment/`:
 
 | file | width | suggested caption |
 |---|---|---|
 | `nz_accuracy_by_test_set` | 7.16 | Waveform accuracy at SNR >= 0 dB of the models with a noise class, on every test set. |
-| `nz_noise_detection_by_test_set` | 7.16 | Noise detection per test set. Left: share of noise windows called noise. Right: share of signal windows at SNR >= 0 dB called noise. |
-| `nz_effect_of_noise_class` | 7.16 | Accuracy at SINR >= 0 dB of the 32-class models (rings) and the 33-class models (dots) on the same signal windows. The number beside a row is the change in points. |
-| `nz_signal_called_noise_vs_snr` | 7.16 | Share of signal windows called noise against window SNR, for HCRO, InH and POWDER. |
-| `nz_what_32_class_models_call_noise` | 7.16 | What the 32-class models name a noise window, in percent of the noise windows of each campaign. Rows are the waveforms that receive at least 3% in some column. |
-| `nz_transmitter_silent_observations` | 7.16 | Signal observations in which the transmitter is silent for the whole observation, all ten test sets. Left: what the 32-class and the 33-class models call them. Right: CMAT + AWGN recall at SINR >= 0 dB of the six waveforms with at least 1% such observations, on all their observations and on those with the transmitter on. The number beside a row is the change in points from 32 to 33 classes. |
+| `nz_noise_detection_by_test_set` | 7.16 | Noise detection per test set. Left: share of noise observations called noise. Right: share of signal observations at SNR >= 0 dB called noise. |
+| `nz_effect_of_noise_class` | 7.16 | Accuracy at SINR >= 0 dB of the 32-class models (rings) and the 33-class models (dots) on the same signal observations. The number beside a row is the change in points. |
+| `nz_signal_called_noise_vs_snr` | 7.16 | Share of signal observations called noise against window SNR, for HCRO, InH and POWDER. |
+| `nz_what_32_class_models_call_noise` | 7.16 | What the 32-class models name a noise observation, in percent of the noise observations of each campaign. Rows are the waveforms that receive at least 3% in some column. |
+| `nz_transmitter_silent_observations` | 7.16 | Observations of signal windows in which the transmitter is silent throughout, all ten test sets. Left: what the 32-class and the 33-class models call them. Right: CMAT + AWGN recall at SINR >= 0 dB of the six waveforms with at least 1% such observations, when every observation carries its window's label and when the silent ones are labelled noise. The number beside a row is the change in points from 32 to 33 classes. |
 | `nz_noise_spectra` | 7.16 | Average spectrum of the noise test windows per receiver, for four native sample rates, each relative to its median. A 40 MS/s window is wider than the 30.72 MS/s capture, so its noise ends at +-15.36 MHz. |
 
 `hcro/`:
@@ -1018,11 +1103,11 @@ possible wrong answer.
 | file | width | suggested caption |
 |---|---|---|
 | `nz_inh_accuracy_vs_sinr` | 7.16 | InH with a noise class: waveform accuracy against window SINR on package A and package B. |
-| `nz_inh_confusion` | 7.16 | InH with a noise class: confusion matrices, packages A and B pooled, for signal windows at SINR >= 0 dB and all noise windows. The last row and column are the noise class. |
+| `nz_inh_confusion` | 7.16 | InH with a noise class: confusion matrices, packages A and B pooled, for signal observations at SINR >= 0 dB and all noise observations. The last row and column are the noise class. |
 | `nz_inh_confusion_baseline`, `nz_inh_confusion_baseline_awgn`, `nz_inh_confusion_cmat_awgn` | 5.6 each | The same matrices one model at a time, with class names and cell values in percent. |
-| `nz_inh_accuracy_per_run` | 7.16 | InH with a noise class: waveform accuracy per lab run, all signal windows. |
+| `nz_inh_accuracy_per_run` | 7.16 | InH with a noise class: waveform accuracy per lab run, all signal observations. |
 | `nz_inh_recall_package_a_vs_b` | 3.5 | CMAT + AWGN recall per class at SINR >= 0 dB on package A and on package B, noise class included, sorted by the drop. |
-| `nz_inh_synthetic_vs_real` | 3.5 | InH with a noise class: accuracy on synthetic validation windows against waveform accuracy on the real packages, all signal windows. |
+| `nz_inh_synthetic_vs_real` | 3.5 | InH with a noise class: accuracy on the synthetic validation observations against accuracy on the real packages, all observations, noise included. |
 
 `powder/`:
 
@@ -1039,9 +1124,9 @@ possible wrong answer.
 |---|---|---|
 | `nz_powder_all_days_accuracy_vs_sinr` | 7.16 | POWDER with a noise class: waveform accuracy against window SINR. Left: the 10-16, 10-23 and 11-07 test sets pooled. Right: Baseline + AWGN and CMAT + AWGN on each day. |
 | `nz_powder_all_days_accuracy_by_test_set` | 7.16 | POWDER with a noise class: waveform accuracy at SINR >= 0 dB for every test set, for each day pooled and for all days pooled. |
-| `nz_powder_all_days_confusion` | 7.16 | POWDER with a noise class: confusion matrices, all days pooled, for signal windows at SINR >= 0 dB and all noise windows. |
+| `nz_powder_all_days_confusion` | 7.16 | POWDER with a noise class: confusion matrices, all days pooled, for signal observations at SINR >= 0 dB and all noise observations. |
 | `nz_powder_all_days_confusion_baseline`, `nz_powder_all_days_confusion_baseline_awgn`, `nz_powder_all_days_confusion_cmat_awgn` | 5.6 each | The same matrices one model at a time, with class names and cell values in percent. |
-| `nz_powder_all_days_recall_per_waveform` | 3.5 | POWDER with a noise class: recall per class at SINR >= 0 dB, all days pooled. The noise value is over all noise windows. |
+| `nz_powder_all_days_recall_per_waveform` | 3.5 | POWDER with a noise class: recall per class at SINR >= 0 dB, all days pooled. The noise value is over all noise observations. |
 | `nz_powder_all_days_per_waveform_accuracy_vs_sinr` | 7.16, full page | POWDER with a noise class: accuracy against SINR per waveform, all days pooled. |
 
 * **The three HCRO figures repeat existing results.** The HCRO noise-class models are the ones of section 4. Their
@@ -1070,16 +1155,17 @@ Every table is in `tables/` as `.csv`, `.tex` and `.md`.
 | `powder_all_days_results` | POWDER per test set, per day pooled and all days pooled, at SNR >= 0 dB and on all observations |
 | `powder_all_days_accuracy_by_sinr` | POWDER accuracy by SINR bin, all days pooled and per day. The CSV also holds the observation counts |
 | `powder_all_days_recall_per_waveform` | POWDER recall of the 32 waveforms at SINR >= 0 dB, all days pooled |
-| `nz_noise_windows` | noise class: arrays with silent stretches, captures giving training and test noise, windows per test set |
+| `nz_noise_windows` | noise class: signal, transmitter-silent and noise-window observations per test set, arrays with silent stretches, captures giving training and test noise |
 | `nz_models` | the six noise-class models: channels, AWGN range, best epoch, synthetic validation accuracy |
-| `nz_accuracy_summary`, `nz_accuracy_summary_compact` | noise-class models per test set: waveform accuracy at SNR >= 0 dB, noise windows called noise, signal windows called noise |
-| `nz_vs_32_classes` | accuracy at SINR >= 0 dB without and with the noise class on the same signal observations |
-| `nz_vs_32_classes_transmitter_on` | the same comparison on the observations in which the transmitter is on, per test set and pooled |
-| `nz_transmitter_silent_observations` | signal observations with a silent transmitter per test set: how many, and what the 32-class and 33-class models call them |
-| `nz_low_duty_classes` | the six waveforms with at least 1% silent observations: CMAT + AWGN recall on all observations and with the transmitter on |
-| `nz_signal_called_noise_by_snr` | share of signal windows called noise per 5 dB SNR bin, from -25 to 25 dB |
-| `nz_noise_recall_by_sample_rate` | share of noise windows called noise per campaign and native sample rate |
-| `nz_32_class_models_on_noise` | the three waveforms each 32-class model names most often for a noise window |
+| `nz_accuracy_summary`, `nz_accuracy_summary_compact` | noise-class models per test set: waveform accuracy at SNR >= 0 dB, noise observations called noise, signal observations called noise |
+| `nz_noise_recall_by_source` | share called noise for the noise windows and for the transmitter-silent observations, per test set and pooled |
+| `nz_vs_32_classes` | accuracy at SINR >= 0 dB without and with the noise class on the same signal observations, per test set and pooled |
+| `nz_transmitter_silent_observations` | transmitter-silent observations of signal windows per test set: how many, and what the 32-class and 33-class models call them |
+| `nz_low_duty_classes` | the six waveforms with at least 1% silent observations: CMAT + AWGN recall with window labels and with observation labels |
+| `nz_observation_labels_effect` | the first runs (labels per window) against the retrained models (labels per observation): accuracy, noise recall and signal called noise, pooled and per test set |
+| `nz_signal_called_noise_by_snr` | share of signal observations called noise per 5 dB SNR bin, from -25 to 25 dB |
+| `nz_noise_recall_by_sample_rate` | share of noise observations called noise per campaign and native sample rate |
+| `nz_32_class_models_on_noise` | the three waveforms each 32-class model names most often for a noise observation |
 | `nz_recall_by_waveform` | noise-class models: recall of the 33 classes at SINR >= 0 dB per test-set group |
 | `nz_inh_results`, `nz_powder1107_by_tx_gain` | noise-class models on InH and on the 11-07 sweep |
 | `nz_powder_all_days_results`, `nz_powder_all_days_accuracy_by_sinr`, `nz_powder_all_days_recall_per_waveform` | the POWDER all-days tables for the noise-class models |
@@ -1100,20 +1186,28 @@ The `.tex` files hold a `tabular` only. Wrap each in `table` or `table*`, add `\
 * **Channel-augmented validation is a random draw.** Its values move by a few tenths of a point between evaluations.
 * **Few classes at high SINR in some sets.** POWDER 10-16 USTAR has 5 classes above 0 dB. On the 10-23 X310 link the
   modulation and analog classes have no windows below 10 dB.
-* **Noise windows come from the test captures.** They are transmitter-silent stretches of the over-the-air arrays,
-  taken from captures that gave no training noise. They share receiver, site and day with the training noise of
-  their campaign. The noise results therefore test a known receiver's noise, not an unseen receiver.
-* **Low-SINR signal windows keep their waveform label.** A noise-class model that calls a window at -15 dB noise is
-  counted wrong, although no detectable signal is in it. On the low-SNR sets the all-window accuracy of the
-  noise-class models is lower than that of the 32-class models for this reason, and the two are not comparable.
+* **Noise comes from the test captures.** The noise windows are transmitter-silent stretches of the over-the-air
+  arrays, taken from captures that gave no training noise. They share receiver, site and day with the training noise
+  of their campaign. The transmitter-silent observations are part of the signal windows themselves. The noise results
+  therefore test a known receiver's noise, not an unseen receiver.
+* **No guard around a pulse.** An observation is noise when the transmitted samples are zero over all of it, even if
+  a pulse ends one sample earlier. In windows at SINR >= 10 dB the power of these observations is within 0.6 dB of
+  the window's noise estimate (section 8.2). An observation that holds only a pulse edge is scored as signal.
+* **Low-SINR signal observations keep their waveform label.** A noise-class model that calls an observation at
+  -15 dB noise is counted wrong, although no detectable signal is in it. On the low-SNR sets the all-observation
+  accuracy of the noise-class models is lower than that of the 32-class models for this reason, and the two are not
+  comparable.
 * **The noise-class models are separate training runs.** A difference of 1-2 points from the 32-class model of the
-  same recipe is within what a second seed could move. The Baseline + AWGN pair also differs in training length: 79
-  epochs with 32 classes and 120 with 33.
-* **Transmitter-silent observations are scored as signal.** 1.8% of the signal observations of the 32-class test
-  sets hold no transmitted sample (section 8.5), and so do 1.9% of the synthetic set's waveform observations. They
-  are in every 32-class number of sections 5 to 7. Leaving them out moves the pooled CMAT + AWGN accuracy at
-  SINR >= 0 dB from 92.9% to 93.7% with 32 classes and from 92.8% to 93.8% with 33. Pulsed-CW recall is the number
-  they change most.
+  same recipe, or between the first runs and the retrained ones, is within what a second seed could move. Single
+  classes move more: QPSK recall on InH package B differs by 55 points between the two 33-class runs. The
+  Baseline + AWGN pair also differs in training length: 79 epochs with 32 classes and 120 with 33.
+* **Sections 5 to 7 score window labels.** 1.8% of the observations of the 32-class test sets hold no transmitted
+  sample (section 8.2), and so do 1.9% of the synthetic set's waveform observations. The 32-class models were
+  trained and scored with them under their window's waveform. Leaving them out moves the pooled 32-class
+  CMAT + AWGN accuracy at SINR >= 0 dB from 92.9% to 93.7%. Pulsed-CW recall is the number they change most. Only
+  section 8 labels them noise.
+* **The ablation models have no noise class.** Random phase + AWGN, the held-out runs, the link libraries, the
+  AWGN ranges and the original FFT mapping exist with 32 classes and window labels only.
 
 ## 12. Facts the records do not hold
 
@@ -1148,7 +1242,9 @@ python make_specs.py          # this document, from technical_specs.template.md
 * `make_figures.py --only hcro` builds one group. `--only all_days` builds the POWDER all-days set and
   `--only noise_class` the noise-class set. `make_tables.py` takes the same two values.
 * The noise-class figures and tables read `experiments/noise_class/results`. To rebuild those results, run
-  `make_noise_sets.py`, `train.sh`, `eval_nz.py` and `active_fraction.py` there (README in that folder).
+  `make_noise_sets.py`, `train.sh`, `active_fraction.py` and `eval_nz.py` there, in that order (README in that
+  folder). `finish_pipeline.sh` runs everything after training. The table `nz_observation_labels_effect` also reads
+  the predictions of the first runs in `experiments/noise_class/v1_window_labels/results`.
 * The tables in this document are filled in from `tables/*.md` by `make_specs.py`. Edit the prose in
   `technical_specs.template.md`, not here.
 * The phase-coverage figure needs the raw 10-23 test windows once. It caches its numbers in
@@ -1189,10 +1285,11 @@ A dash marks fewer than 50 observations.
 
 {{table:nz_models}}
 
-The two baselines are validated through all four channel libraries, and each CMAT model through its own.
+The two baselines are validated through all four channel libraries, and each CMAT model through its own. The
+validation observations are labelled as in training: a transmitter-silent one is noise.
 
 ### 14.7 Noise-class models: recall per class at SINR >= 0 dB
 
 {{table:nz_recall_by_waveform}}
 
-The noise row is over all noise windows. A dash marks fewer than 50 observations.
+The noise row is over all noise observations. A dash marks fewer than 50 observations.
